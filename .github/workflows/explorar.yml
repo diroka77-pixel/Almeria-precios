@@ -1,0 +1,34 @@
+name: Explorar fuentes
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/explorar.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  explorar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar muestras
+        run: |
+          mkdir -p /tmp/m && cd /tmp/m
+          UA="Mozilla/5.0 (Linux; Android 14) pizarra-personal"
+          curl -sL -A "$UA" "https://pizarraalmeria.es/api/precios?naturaleza=cotizacion&orden=desc&limite=3000" -o api.json || true
+          curl -sL -A "$UA" "https://pizarraalmeria.es/fuentes" -o pa_fuentes.html || true
+          curl -sL -A "$UA" "https://pizarraalmeria.es/metodologia" -o pa_metodologia.html || true
+          curl -sL -A "$UA" "https://www.agroejido.com/es/pizarra-de-precios" -o agroejido.html || true
+          curl -sL -A "$UA" "https://www.agroejido.com/robots.txt" -o agroejido_robots.txt || true
+          curl -sL -A "$UA" "https://datosagro.com/alhondigas" -o da_alhondigas.html || true
+          curl -sL -A "$UA" "https://datosagro.com/precios-alhondiga/agroejido_el_ejido" -o da_agroejido.html || true
+          curl -sL -A "$UA" "https://datosagro.com/terminos-y-condiciones" -o da_terminos.html || true
+          curl -sL -A "$UA" "https://datosagro.com/robots.txt" -o da_robots.txt || true
+          curl -sL -A "$UA" "https://www.fhalmeria.com/pizarra-de-precios/almeria" -o fh.html || true
+          curl -sL -A "$UA" "https://www.fhalmeria.com/robots.txt" -o fh_robots.txt || true
+          ls -la
+      - name: Guardar en la rama debug
+        run: |
+          cd /tmp/m
+          git init -q -b debug && git add . 
+          git -c user.name=explorador -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm muestras
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" debug
