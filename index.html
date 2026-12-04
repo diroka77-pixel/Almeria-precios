@@ -126,10 +126,13 @@ let filas=[],fuentes={},productos={},fechas=[],fecha=null,vista=store.get('vista
 function normaliza(rows){
   return rows.map(r=>Array.isArray(r)?{f:r[0],s:r[1],p:r[2],mn:r[3],md:r[4],mx:r[5]}:r);
 }
+const ARCHIVOS=['data/precios.json','https://raw.githubusercontent.com/diroka77-pixel/Almeria-precios/main/data/precios.json'];
 async function cargaArchivo(){
-  const r=await fetch('data/precios.json?t='+Date.now(),{cache:'no-store'});
-  if(!r.ok)throw new Error('sin archivo');
-  const d=await r.json();
+  let d=null;
+  for(const u of ARCHIVOS){
+    try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(r.ok){d=await r.json();break}}catch(e){}
+  }
+  if(!d)throw new Error('sin archivo');
   Object.assign(fuentes,d.fuentes||{});Object.assign(productos,d.productos||{});
   return {filas:normaliza(d.filas||[]),gen:d.generado};
 }
@@ -222,6 +225,7 @@ function detalle(p){
   dibuja();
 }
 function cierra(){abierto=null;$('det').classList.remove('on');document.body.style.overflow=''}
+window.atras=()=>{if(abierto){cierra();return true}return false};
 
 function serie(){
   if(!abierto)return[];

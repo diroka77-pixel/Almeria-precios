@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+def numero = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'es.diroka.pizarraalmeria'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'es.diroka.pizarraalmeria'
+        minSdk 24
+        targetSdk 34
+        versionCode numero
+        versionName "1.0.${numero}"
+    }
+
+    // Firma fija para que cada APK nueva se instale encima de la anterior
+    signingConfigs {
+        personal {
+            storeFile file('../firma.keystore')
+            storePassword 'android'
+            keyAlias 'pizarra'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.personal
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.personal
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

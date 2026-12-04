@@ -8,6 +8,11 @@ on:
     # Una pasada de repaso por la tarde, todos los días
     - cron: "30 17 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - actualizar.py
+      - .github/workflows/actualizar.yml
 
 permissions:
   contents: write
