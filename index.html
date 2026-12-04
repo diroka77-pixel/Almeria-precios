@@ -159,7 +159,7 @@ async function carga(){
   const base=a.status==='fulfilled'?a.value.filas:[];
   const vivo=v.status==='fulfilled'?v.value:[];
   const fv=new Set(vivo.map(r=>r.f));
-  filas=[...vivo,...base.filter(r=>!fv.has(r.f))];
+  filas=agrupa([...vivo,...base.filter(r=>!fv.has(r.f))]);
   fechas=[...new Set(filas.map(r=>r.f))].sort().reverse();
   if(!fecha||!fechas.includes(fecha))fecha=fechas[0]||null;
   const gen=a.status==='fulfilled'&&a.value.gen?new Date(a.value.gen).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):null;
@@ -169,6 +169,19 @@ async function carga(){
   pinta();
 }
 
+// Una sola fila por día, pizarra y producto (quita duplicados y junta categorías)
+function agrupa(rows){
+  const m=new Map();
+  for(const r of rows){
+    const k=r.f+'|'+r.s+'|'+r.p,g=m.get(k);
+    if(!g){m.set(k,{...r,_v:new Set([r.md]),_m:[r.md]});continue}
+    if(g._v.has(r.md)&&r.mn===g.mn&&r.mx===g.mx)continue;
+    g._v.add(r.md);g._m.push(r.md);
+    if(r.mn!=null)g.mn=g.mn==null?r.mn:Math.min(g.mn,r.mn);
+    if(r.mx!=null)g.mx=g.mx==null?r.mx:Math.max(g.mx,r.mx);
+  }
+  return [...m.values()].map(g=>({f:g.f,s:g.s,p:g.p,mn:g.mn,mx:g.mx,md:avg(g._m)}));
+}
 function delDia(f){return filas.filter(r=>r.f===f)}
 function previa(p,f,s){
   for(const g of fechas){if(g>=f)continue;const rs=filas.filter(r=>r.f===g&&r.p===p&&(!s||r.s===s));if(rs.length)return avg(rs.map(r=>r.md))}
