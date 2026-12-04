@@ -13,7 +13,7 @@ android {
         minSdk 24
         targetSdk 34
         versionCode numero
-        versionName "1.0.${numero}"
+        versionName "2.0.${numero}"
     }
 
     // Firma fija para que cada APK nueva se instale encima de la anterior
