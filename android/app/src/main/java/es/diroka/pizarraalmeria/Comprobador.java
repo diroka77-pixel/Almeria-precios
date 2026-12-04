@@ -34,6 +34,14 @@ public class Comprobador extends JobService {
     }
 
     static void programar(Context c) {
+        try {
+            programarSinRiesgo(c);
+        } catch (Exception ignored) {
+            // Si Android no deja programar las comprobaciones, la app sigue funcionando igual
+        }
+    }
+
+    private static void programarSinRiesgo(Context c) {
         JobScheduler js = (JobScheduler) c.getSystemService(JOB_SCHEDULER_SERVICE);
         if (js == null) return;
         boolean hay = false;
@@ -50,10 +58,13 @@ public class Comprobador extends JobService {
     static void ahora(Context c) {
         JobScheduler js = (JobScheduler) c.getSystemService(JOB_SCHEDULER_SERVICE);
         if (js == null) return;
-        js.schedule(new JobInfo.Builder(JOB_YA, new ComponentName(c, Comprobador.class))
+        try {
+            js.schedule(new JobInfo.Builder(JOB_YA, new ComponentName(c, Comprobador.class))
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
                 .setOverrideDeadline(5000)
                 .build());
+        } catch (Exception ignored) {
+        }
     }
 
     @Override

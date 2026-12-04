@@ -1,8 +1,8 @@
 name: Probar APK en emulador
 on:
-  push:
-    branches: [main]
-    paths: [.github/workflows/probar.yml]
+  workflow_run:
+    workflows: ["Compilar APK"]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: write
@@ -32,8 +32,14 @@ jobs:
             adb logcat -c
             adb install -r /tmp/p/app.apk
             adb shell am start -W -n es.diroka.pizarraalmeria/.MainActivity || true
-            sleep 25
+            sleep 20
             adb exec-out screencap -p > /tmp/p/pantalla.png || true
+            adb shell input tap 540 1700 || true
+            sleep 4
+            adb exec-out screencap -p > /tmp/p/detalle.png || true
+            adb shell input keyevent KEYCODE_BACK || true
+            sleep 2
+            adb shell pidof es.diroka.pizarraalmeria > /tmp/p/vivo.txt || echo "CERRADA" > /tmp/p/vivo.txt
             adb logcat -d > /tmp/p/logcat.txt || true
             adb logcat -d -b crash > /tmp/p/crash.txt || true
             adb shell dumpsys activity activities | grep -i pizarra > /tmp/p/actividad.txt || true
