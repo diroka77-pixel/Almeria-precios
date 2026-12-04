@@ -27,18 +27,22 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
+          profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
             adb logcat -c
             adb install -r /tmp/p/app.apk
             adb shell am start -W -n es.diroka.pizarraalmeria/.MainActivity || true
-            sleep 35
+            sleep 12
+            adb exec-out screencap -p > /tmp/p/pantalla0.png || true
+            sleep 25
             adb exec-out screencap -p > /tmp/p/pantalla.png || true
-            adb shell input tap 540 1700 || true
-            sleep 4
+            adb shell input swipe 540 1800 540 600 300 || true
+            sleep 3
+            adb exec-out screencap -p > /tmp/p/bajada.png || true
+            adb shell input tap 540 1200 || true
+            sleep 6
             adb exec-out screencap -p > /tmp/p/detalle.png || true
-            adb shell input keyevent KEYCODE_BACK || true
-            sleep 2
             adb shell pidof es.diroka.pizarraalmeria > /tmp/p/vivo.txt || echo "CERRADA" > /tmp/p/vivo.txt
             adb logcat -d > /tmp/p/logcat.txt || true
             adb logcat -d -b crash > /tmp/p/crash.txt || true

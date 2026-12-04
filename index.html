@@ -277,6 +277,7 @@ details.faq p b{color:var(--ink)}
 
 <script>
 {
+console.log('script inicio t='+Math.round(performance.now()));
 const API='https://pizarraalmeria.es/api/precios?naturaleza=cotizacion&orden=desc&limite=3000';
 const RAW='https://raw.githubusercontent.com/diroka77-pixel/Almeria-precios/main/';
 const $=id=>document.getElementById(id);
@@ -427,6 +428,7 @@ async function carga(manual){
   cargando=false;$('reload').classList.remove('gira');
   pinta();
   if(pendiente){const x=pendiente;pendiente=null;window.abrir(x)}
+  console.log('pintado fechas='+fechas.length+' tarjetas='+document.querySelectorAll('.row').length+' t='+Math.round(performance.now()));
   if(manual)toast(!fechas.length?'No se han podido cargar precios':modo==='cache'?'Sin conexión: últimos precios guardados':antes&&fechas[0]!==antes?'Nueva subasta: '+fLarga(fechas[0]):'Precios al día · subasta del '+fMedia(fechas[0]));
 }
 let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
