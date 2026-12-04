@@ -5,8 +5,11 @@ Fuentes:
   1. API pública de Pizarra Almería (pizarraalmeria.es): las pizarras diarias de
      CASI, Agroponiente, La Unión, Costa de Almería, Vega Cañada, Agroejido...
      Su aviso legal permite usar la API citando la entidad de cada cotización.
-  2. Web pública de Agroejido (agroejido.com/es/pizarra-de-precios): añade los
-     cortes de la subasta de sus centros (El Ejido, Berja, Dalías).
+  2. Agrodigital (agrodigital.es), la pizarra que usa su app: todos los cortes de
+     la subasta de 13 pizarras (Agroponiente Adra, El Golfo y Poniente, Agroejido,
+     CASI, La Unión, Cehorpa, Costa de Almería, Vega Cañada, Agrupa2...). Solo
+     guarda 7 días, así que el histórico de cortes se va acumulando aquí.
+  3. Web pública de Agroejido: cortes de sus centros (El Ejido, Berja, Dalías).
 
 Cada nombre de producto se separa en variedad, categoría (1ª, 2ª, destrío) y
 calibre (G, GG, M, MM...), para no mezclar, por ejemplo, el tomate Daniela MM
@@ -33,6 +36,15 @@ DATA = os.path.join(BASE, "data")
 HIST = os.path.join(DATA, "historico")
 API = "https://pizarraalmeria.es/api/precios"
 AGROEJIDO = "https://www.agroejido.com/es/pizarra-de-precios?lugar="
+AGRODIGITAL = "https://agrodigital.es/wp-json/agroapi"
+# pizarras de Agrodigital -> identificador de Pizarra Almería
+AD_FUENTES = {"Agroejido": "agroejido-el-ejido", "Agroponiente Poniente": "agroponiente-poniente",
+              "CASI": "casi", "La Unión": "la-union", "VegaCañada": "vegacanada-la-canada",
+              "Cehorpa": "costa-de-almeria-cehorpa", "Costa de Almería": "costa-de-almeria",
+              "Agro San Isidro": "agro-san-isidro", "Agroponiente El Golfo": "agroponiente-el-golfo",
+              "Agroponiente Adra": "agroponiente-adra", "Agrupa2": "agrupa2-el-ejido",
+              "Agrupa2 Pampanico": "agrupa2-pampanico"}
+AD_NOMBRES = {"agrupa2-pampanico": "Agrupa2 · Pampanico"}
 UA = "pizarra-personal/2.0 (app personal de consulta)"
 DIAS_APP = 45
 DIAS_REFRESCO = 21   # días que se vuelven a pedir en cada pasada
@@ -102,6 +114,71 @@ def filas_agroejido():
                                "fuente_nombre": "Agroejido · " + lugar.replace("Dalias", "Dalías"),
                                "producto_raw": html.unescape(p.group(1)).strip(),
                                "cortes": cortes})
+    return salida
+
+
+def cortes_de(v, precio=None):
+    if isinstance(v, str):
+        try:
+            v = json.loads(v or "[]")
+        except ValueError:
+            return []
+    out = []
+    for x in v or []:
+        try:
+            out.append(float(x))
+        except (TypeError, ValueError):
+            pass
+    if out and max(out) > 30 and (precio is None or precio < 30):   # vienen en céntimos
+        out = [x / 100 for x in out]
+    return [round(x, 3) for x in out]
+
+
+def fecha_ad(t):
+    t = str(t or "")
+    m = re.match(r"(\d{2})/(\d{2})/(\d{4})", t)
+    return f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else t[:10]
+
+
+def filas_agrodigital(historial):
+    """Pizarras de hoy con todos los cortes; con historial=True, además los 7 días de cada producto."""
+    salida, productos = [], set()
+    try:
+        tablas = pedir(AGRODIGITAL + "/boards")
+    except Exception as e:  # noqa: BLE001
+        print(f"Agrodigital: {e}")
+        return []
+    for t in tablas:
+        nombre = t.get("name", "")
+        fuente = AD_FUENTES.get(nombre)
+        if not fuente:
+            continue
+        try:
+            b = pedir(f"{AGRODIGITAL}/boards/{t['id']}")
+        except Exception as e:  # noqa: BLE001
+            print(f"Agrodigital {nombre}: {e}")
+            continue
+        for p in b.get("products", []):
+            productos.add(p.get("id"))
+            precio = float(p["price"]) if p.get("price") not in (None, "") else None
+            c = cortes_de(p.get("price_cuts"), precio)
+            if c:
+                salida.append({"fecha": fecha_ad(p.get("date") or b.get("date")), "fuente_id": fuente,
+                               "producto_raw": p.get("name", ""), "cortes": c, "precio": precio})
+    if historial:
+        for pid in sorted(x for x in productos if x):
+            try:
+                d = pedir(f"{AGRODIGITAL}/products/{pid}")
+            except Exception:  # noqa: BLE001
+                continue
+            for dia in d.get("boardPrices", []):
+                f = fecha_ad(dia.get("date"))
+                for b in dia.get("boards", []):
+                    fuente = AD_FUENTES.get(b.get("name"))
+                    c = cortes_de(b.get("price_cuts"))
+                    if fuente and c:
+                        salida.append({"fecha": f, "fuente_id": fuente, "producto_raw": d.get("name", ""),
+                                       "cortes": c, "precio": None})
     return salida
 
 
@@ -244,8 +321,21 @@ def main():
     desde = None if primera_vez else (hoy - datetime.timedelta(days=DIAS_REFRESCO)).isoformat()
 
     api = filas_api(desde)
-    web = filas_agroejido()
-    print(f"API: {len(api)} filas · Agroejido web: {len(web)} filas")
+    estado_ruta = os.path.join(DATA, "estado.json")
+    try:
+        with open(estado_ruta, encoding="utf-8") as fh:
+            estado = json.load(fh)
+    except (OSError, ValueError):
+        estado = {}
+    hist_ad = estado.get("agrodigital_historial") != hoy.isoformat()
+    ad = filas_agrodigital(hist_ad)
+    if hist_ad and ad:
+        estado["agrodigital_historial"] = hoy.isoformat()
+    os.makedirs(DATA, exist_ok=True)
+    with open(estado_ruta, "w", encoding="utf-8") as fh:
+        json.dump(estado, fh)
+    web = ad + filas_agroejido()
+    print(f"API: {len(api)} filas · con cortes: {len(web)} filas (Agrodigital {len(ad)})")
     if not api and not web:
         print("AVISO: no llegaron datos; se mantiene lo anterior.")
         return 0
@@ -278,13 +368,19 @@ def main():
             g[2] = mx if g[2] is None else max(g[2], mx)
     for r in web:
         p, cat, cal = separa(r["producto_raw"])
-        fuentes[r["fuente_id"]] = r["fuente_nombre"]
+        if r.get("fuente_nombre"):
+            fuentes[r["fuente_id"]] = r["fuente_nombre"]
+        elif r["fuente_id"] not in fuentes:
+            fuentes[r["fuente_id"]] = AD_NOMBRES.get(r["fuente_id"], r["fuente_id"])
         alias[sin_acentos(r["producto_raw"]).lower().strip()] = [p, cat, cal]
         c = r["cortes"]
         # la media que se usa en Almería: los 3 primeros cortes
-        nuevas[(r["fecha"], r["fuente_id"], p, cat, cal)] = [min(c), [round(sum(c[:3]) / len(c[:3]), 3)], max(c), c]
+        previo = nuevas.get((r["fecha"], r["fuente_id"], p, cat, cal))
+        publicado = r.get("precio") or (round(sum(previo[1]) / len(previo[1]), 3) if previo and previo[1] else None)
+        nuevas[(r["fecha"], r["fuente_id"], p, cat, cal)] = [min(c), [publicado or round(sum(c[:3]) / len(c[:3]), 3)], max(c), c]
 
     filas = {} if primera_vez else lee_historico()
+    con_cortes = {k: v for k, v in filas.items() if len(v) > 7}
     if desde:   # se sustituye lo reciente por lo recién descargado
         fechas_nuevas = {k[0] for k in nuevas}
         filas = {k: v for k, v in filas.items() if not (k[0] >= desde and k[0] in fechas_nuevas)}
@@ -293,6 +389,9 @@ def main():
             continue
         md = round(sum(mds) / len(mds), 3)
         filas[(f, s, p, cat, cal)] = [s, p, cat, cal, mn, md, mx] + ([cortes] if cortes else [])
+    for k, v in con_cortes.items():   # los cortes ya guardados no se pierden
+        if k not in filas or len(filas[k]) <= 7:
+            filas[k] = v
 
     # ---- histórico por meses
     por_mes = defaultdict(lambda: defaultdict(list))
@@ -345,20 +444,33 @@ def main():
     fechas = sorted({k[0] for k in recientes}, reverse=True)
     res = {"generado": ultimos["generado"], "fecha": fechas[0] if fechas else None, "productos": {}}
     if fechas:
-        def medias(f):
+        def valor(r):
+            c = r[7] if len(r) > 7 else None
+            if c:
+                t = c[2:5] if len(c) >= 3 else c[-1:]
+                return sum(t) / len(t)
+            return r[5]
+
+        def medias(f, por_coop=False):
             g = defaultdict(list)
             for (ff, s, p, cat, cal), r in recientes.items():
-                if ff == f and cat == "1":
-                    g[p].append(r[5])
-            return {p: round(sum(v) / len(v), 3) for p, v in g.items()}
+                if ff == f and cat == "1" and not cal:
+                    g[(p, s) if por_coop else p].append(valor(r))
+            return {k: round(sum(v) / len(v), 3) for k, v in g.items()}
         hoy_m = medias(fechas[0])
         ant = {}
         for f in fechas[1:8]:
             for p, v in medias(f).items():
                 ant.setdefault(p, v)
         res["cooperativas"] = len({k[1] for k in recientes if k[0] == fechas[0]})
+        hoy_c = medias(fechas[0], True)
+        ant_c = {}
+        for f in fechas[1:8]:
+            for k, v in medias(f, True).items():
+                ant_c.setdefault(k, v)
         for p, v in hoy_m.items():
-            res["productos"][p] = {"n": nombre_bonito(p), "m": v, "a": ant.get(p)}
+            res["productos"][p] = {"n": nombre_bonito(p), "m": v, "a": ant.get(p),
+                                   "c": {s: [vv, ant_c.get((pp, s))] for (pp, s), vv in hoy_c.items() if pp == p}}
     with open(os.path.join(DATA, "resumen.json"), "w", encoding="utf-8") as fh:
         json.dump(res, fh, ensure_ascii=False, separators=(",", ":"))
 

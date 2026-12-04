@@ -43,7 +43,8 @@ public class WidgetFavoritos extends AppWidgetProvider {
                 if (pr == null) continue;
                 RemoteViews f = new RemoteViews(ctx.getPackageName(), R.layout.widget_fila);
                 f.setTextViewText(R.id.nombre, favs.getJSONObject(i).optString("n", pr.optString("n", id)));
-                double m = pr.optDouble("m"), a = pr.optDouble("a", Double.NaN);
+                double m = Comprobador.valor(ctx, pr, 0), a = Comprobador.valor(ctx, pr, 1);
+                if (Double.isNaN(m)) continue;
                 f.setTextViewText(R.id.precio, Comprobador.eur(m) + " €");
                 if (!Double.isNaN(a) && a > 0) {
                     double d = (m - a) / a * 100;

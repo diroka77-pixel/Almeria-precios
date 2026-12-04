@@ -46,6 +46,8 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/></symbol>
   <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></symbol>
 </svg>
 
@@ -73,16 +75,19 @@ h1 small{display:block;font:500 13px/1.3 Barlow,sans-serif;opacity:.75;margin-to
 .dot.off{background:#ff8e78}
 @keyframes late{0%{box-shadow:0 0 0 0 #5be38a99}70%{box-shadow:0 0 0 8px #5be38a00}100%{box-shadow:0 0 0 0 #5be38a00}}
 #estado{flex:1}
+.filtro{margin-top:10px;width:100%;text-align:left;background:#ffffff12;border:1px dashed #ffffff40;border-radius:12px;color:var(--chalk);padding:9px 12px;font-size:13px;cursor:pointer;min-height:44px}
+.filtro b{font-weight:700}
 .tabs{display:flex;gap:4px;margin-top:14px;background:#00000026;padding:5px;border-radius:16px}
 .tabs button{flex:1;min-height:44px;border:0;border-radius:12px;background:none;color:var(--chalk);font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px}
 .tabs button[aria-selected=true]{background:var(--chalk);color:var(--board);box-shadow:0 2px 8px #0003}
-@media(max-width:430px){.tabs button svg{display:none}}
+@media(max-width:430px){.tabs button svg{display:none}h1{font-size:24px}h1 small{font-size:12px}}
 </style>
 <header>
   <div class="wrap">
     <div class="top">
       <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#ffffff18"/><circle cx="20" cy="23" r="10" fill="#e2412b"/><circle cx="16" cy="19" r="2.6" fill="#f08a76"/><path d="M20 13c-3-3-6-2-7-1 2 0 4 1 5 2-2 0-4 1-4 2 2 0 4-1 6-2 2 1 4 2 6 2 0-1-2-2-4-2 1-1 3-2 5-2-1-1-4-2-7 1z" fill="#5fbf6e"/></svg>
       <h1>Pizarra Almería<small>Subastas de hortalizas</small></h1>
+      <button class="rbtn" id="ajustes" aria-label="Ajustes"><svg class="i"><use href="#i-gear"/></svg></button>
       <button class="rbtn" id="reload" aria-label="Actualizar precios"><svg class="i"><use href="#i-ref"/></svg></button>
     </div>
     <div class="ses">
@@ -91,6 +96,7 @@ h1 small{display:block;font:500 13px/1.3 Barlow,sans-serif;opacity:.75;margin-to
       <select id="fecha" aria-label="Cambiar día"></select>
     </div>
     <div class="st"><span class="dot" id="dot"></span><span id="estado">Cargando precios…</span></div>
+    <button class="filtro" id="filtro"></button>
     <div class="tabs" role="tablist">
       <button role="tab" id="t-prod" aria-selected="true"><svg class="i"><use href="#i-box"/></svg>Productos</button>
       <button role="tab" id="t-coop" aria-selected="false"><svg class="i"><use href="#i-store"/></svg>Cooperativas</button>
@@ -186,7 +192,7 @@ details.faq p b{color:var(--ink)}
     <summary><svg class="i"><use href="#i-clock"/></svg>¿De dónde salen y cada cuánto se actualizan?</summary>
     <p><b>Al abrir la app, al volver a ella, cada 5 minutos mientras está abierta y al pulsar actualizar</b>, la app pide los precios en directo a Pizarra Almería, que recoge las pizarras que publica cada cooperativa.</p>
     <p>Además, tu GitHub guarda una copia <b>cada 15 minutos de lunes a sábado entre las 9 y las 15 h</b>, añade los <b>cortes de la subasta de Agroejido</b> desde su web y conserva todo el histórico. Sin conexión verás los últimos precios guardados en el móvil.</p>
-    <p>Cada producto se separa por variedad, categoría (1ª, 2ª, destrío) y calibre (G, GG, M, MM…) tal como lo publica cada cooperativa. La media general es la media simple de las medias de cada pizarra; donde hay cortes, la media es la de los 3 primeros. Precios en €/kg, orientativos.</p>
+    <p>Cada producto se separa por variedad, categoría (1ª, 2ª, destrío) y calibre (G, GG, M, MM…) tal como lo publica cada cooperativa. El precio de cada pizarra es la media de sus cortes 3º, 4º y 5º (los cortes salen de Agrodigital y de la web de Agroejido); si una pizarra no publica cortes, se usa su media publicada y se marca con *. La media general es la media simple de las pizarras que tengas elegidas. Precios en €/kg, orientativos.</p>
   </details>
 </main>
 
@@ -262,6 +268,7 @@ details.faq p b{color:var(--ink)}
       <div class="ley" id="ley"></div>
       <div class="fig"><svg id="graf" role="img" aria-label="Gráfica de precios"></svg><div class="tip" id="tip"></div></div>
     </div>
+    <div class="box"><h3><svg class="i"><use href="#i-trend"/></svg>Tendencia por cooperativa</h3><div class="sub">Últimos 30 días. Día: frente a la sesión anterior. Semana: media de los últimos 7 días frente a los 7 anteriores. Mes: hacia dónde va la línea del mes.</div><div id="tendc"></div></div>
     <div class="box"><h3>Precio en cada cooperativa</h3><div class="sub" id="dsub"></div><div id="dt"></div></div>
     <div class="box"><h3><svg class="i"><use href="#i-calc"/></svg>Calculadora</h3><div class="sub">Cuánto sacarías por tus kilos en cada cooperativa, a la media del día.</div>
       <div class="fld"><label for="kg">Kilos</label><input id="kg" type="number" inputmode="decimal" min="0" placeholder="Ej. 5000"></div>
@@ -270,9 +277,44 @@ details.faq p b{color:var(--ink)}
       <div class="fld"><label for="avs">Si sube de</label><input id="avs" type="number" inputmode="decimal" step="0.01" min="0" placeholder="€/kg"></div>
       <div class="fld"><label for="avb">Si baja de</label><input id="avb" type="number" inputmode="decimal" step="0.01" min="0" placeholder="€/kg"></div>
       <div class="fld"><button class="btn" id="avok">Guardar aviso</button><button class="btn sec2" id="avno">Quitar</button></div></div>
-    <p class="note">Precios en €/kg, orientativos. Cada cotización es de la entidad que la publica; recogidas por <a href="https://pizarraalmeria.es">Pizarra Almería</a> y la web de Agroejido.</p>
+    <p class="note">Precios en €/kg, orientativos. Cada cotización es de la entidad que la publica; recogidas por <a href="https://pizarraalmeria.es">Pizarra Almería</a>, <a href="https://agrodigital.es">Agrodigital</a> y la web de Agroejido.</p>
   </div>
 </section>
+<style>
+#aj{position:fixed;inset:0;z-index:15;background:#0008;display:none;align-items:flex-end;justify-content:center}
+#aj.on{display:flex}
+#aj .hoja{background:var(--bg);width:100%;max-width:760px;max-height:88vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:18px 16px 28px;animation:entra .25s ease}
+#aj h3{font:700 22px/1.2 "Barlow Condensed",sans-serif;margin:4px 0 6px}
+#aj .sub{font-size:14px;color:var(--mut);margin:0 0 10px}
+.opc{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:6px;min-height:48px;cursor:pointer}
+.opc input{width:20px;height:20px;accent-color:var(--acc)}
+.opc span{flex:1}.opc small{color:var(--mut);font-size:12px;display:block}
+.fila-btn{display:flex;gap:8px;margin:6px 0 14px;flex-wrap:wrap}
+.tend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 2px}
+.tend div{background:var(--card2);border-radius:12px;padding:8px;font-size:12px;color:var(--mut)}
+.tend b{display:block;font:700 18px/1.15 "Barlow Condensed",sans-serif;color:var(--ink)}
+.tend .u b{color:var(--up)}.tend .d b{color:var(--down)}
+.tc{border-top:1px solid var(--line);padding:12px 0 6px}
+.tc:first-of-type{border-top:0}
+.tc h4{margin:0;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tc h4 span{font:700 20px "Barlow Condensed",sans-serif}
+.mini{width:100%;height:90px;display:block;margin-top:6px}
+.sem{display:flex;gap:4px;align-items:flex-end;height:64px;margin-top:8px}
+.sem div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mut)}
+.sem i{display:block;width:100%;max-width:46px;background:var(--board2);border-radius:6px 6px 2px 2px;min-height:3px}
+.sem div:last-child i{background:var(--acc)}
+.sem b{font:700 13px "Barlow Condensed",sans-serif;color:var(--ink)}
+.est{font-size:11px;color:var(--mut);font-style:italic}
+</style>
+<section id="aj" role="dialog" aria-modal="true"><div class="hoja">
+  <h3>Cooperativas</h3><p class="sub">Solo se usan las que marques: en las medias, el ranking, las gráficas y los avisos.</p>
+  <div class="fila-btn"><button class="btn sec2" id="ajAgro">Solo Agroponiente</button><button class="btn sec2" id="ajTodas">Todas</button></div>
+  <div id="ajLista"></div>
+  <h3 style="margin-top:18px">Precio que se muestra</h3>
+  <label class="opc"><input type="radio" name="met" value="c35"><span>Media de los cortes 3º, 4º y 5º<small>Recomendado. Si una pizarra no publica cortes, se usa su media publicada y se marca con *</small></span></label>
+  <label class="opc"><input type="radio" name="met" value="pub"><span>Media publicada<small>La que da cada pizarra (normalmente, la de los 3 primeros cortes)</small></span></label>
+  <div class="fila-btn" style="margin-top:14px"><button class="btn" id="ajOk" style="flex:1">Listo</button></div>
+</div></section>
 <div id="toast" role="status"></div>
 
 <script>
@@ -297,6 +339,7 @@ const sinAc=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().t
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const cal='<svg class="i"><use href="#i-cal"/></svg>';
 const CAT={'1':'1ª','2':'2ª','D':'Destrío'};
+const p35=c=>{if(!c||!c.length)return null;const t=c.length>=3?c.slice(2,5):c.slice(-1);return t.reduce((x,y)=>x+y,0)/t.length};
 
 // ---------- iconos ----------
 const FAM=[['tomate','Tomate'],['pimiento','Pimiento'],['pepino','Pepino'],['berenjena','Berenjena'],['calabacin','Calabacín'],['judia','Judías y guisantes'],['melon','Melón'],['otros','Otros']];
@@ -329,10 +372,11 @@ function icono(p){
 
 // ---------- estado ----------
 let prodInfo={},fuentes={},alias={},meses=[],brutas=[],histBrutas=new Map(),mesesCargados=new Set();
-let porFecha=new Map(),serieP=new Map(),serieS=new Map(),fechas=[],todasF=[];
+let serieE=new Map(),porFecha=new Map(),serieP=new Map(),serieS=new Map(),fechas=[],todasF=[];
 let fecha=null,vista=store.get('vista','prod'),coop=store.get('coop',null),fam=store.get('fam','todos'),q='',favs=new Set(store.get('favs',[])),avisos=store.get('avisos',[]);
 let abierto=null,catSel='1',rango=store.get('rango','30'),cmpSel='',rankDias=store.get('rankDias',7);
 let modo='',ultima=null,guardado=null,cargando=false,auto=true;
+let metodo=store.get('metodo','c35'),coopsSel=store.get('coops',null),todasFuentes=new Set();
 const nombre=p=>prodInfo[p]?.n||cap(String(p).replace(/-/g,' '));
 
 // fila: {f,s,p,c,k,mn,md,mx,co}
@@ -387,23 +431,28 @@ function reconstruye(){
   const mete=r=>{const k=r.f+'|'+r.s+'|'+r.p+'|'+r.c+'|'+r.k,o=U.get(k);if(!o||(r.co&&!o.co)||(!o.co&&r.v&&!o.v))U.set(k,r)};
   for(const rs of histBrutas.values())rs.forEach(mete);
   brutas.forEach(mete);
+  for(const r of U.values())todasFuentes.add(r.s);
+  if(coopsSel==null){const ag=[...todasFuentes].filter(s=>s.startsWith('agroponiente'));coopsSel=ag.length?ag:null}
+  const sel=coopsSel&&coopsSel.length?new Set(coopsSel):null;
+  if(sel)for(const[k,r]of U)if(!sel.has(r.s))U.delete(k);
   const A=new Map();
   for(const r of U.values()){
     const k=r.f+'|'+r.s+'|'+r.p+'|'+r.c;let a=A.get(k);
     if(!a)A.set(k,a={f:r.f,s:r.s,p:r.p,c:r.c,base:null,cal:[]});
     if(r.k)a.cal.push(r);else a.base=r;
   }
-  porFecha=new Map();serieP=new Map();serieS=new Map();
+  porFecha=new Map();serieP=new Map();serieS=new Map();serieE=new Map();
   const tmp=new Map();
   for(const a of A.values()){
-    if(a.base){a.mn=a.base.mn;a.md=a.base.md;a.mx=a.base.mx;a.co=a.base.co}
-    else{a.md=avg(a.cal.map(x=>x.md));a.mn=Math.min(...a.cal.map(x=>x.mn??x.md));a.mx=Math.max(...a.cal.map(x=>x.mx??x.md));a.co=null}
+    const vv=x=>metodo==='c35'&&x.co?p35(x.co):x.md;
+    if(a.base){a.mn=a.base.mn;a.pub=a.base.md;a.co=a.base.co;a.md=vv(a.base);a.mx=a.base.mx;a.est=metodo==='c35'&&!a.co}
+    else{a.md=avg(a.cal.map(vv));a.pub=avg(a.cal.map(x=>x.md));a.mn=Math.min(...a.cal.map(x=>x.mn??x.md));a.mx=Math.max(...a.cal.map(x=>x.mx??x.md));a.co=null;a.est=metodo==='c35'&&a.cal.some(x=>!x.co)}
     a.cal.sort((x,y)=>x.k.localeCompare(y.k));
     if(a.md==null)continue;
     if(!porFecha.has(a.f))porFecha.set(a.f,[]);porFecha.get(a.f).push(a);
     const kp=a.p+'|'+a.c;
     if(!tmp.has(kp))tmp.set(kp,new Map());const m=tmp.get(kp);if(!m.has(a.f))m.set(a.f,[]);m.get(a.f).push(a.md);
-    const ks=a.s+'|'+kp;if(!serieS.has(ks))serieS.set(ks,new Map());serieS.get(ks).set(a.f,a.md);
+    const ks=a.s+'|'+kp;if(!serieS.has(ks)){serieS.set(ks,new Map());serieE.set(ks,new Map())}serieS.get(ks).set(a.f,a.md);serieE.get(ks).set(a.f,!!a.est);
   }
   for(const[k,m]of tmp){const o=new Map();for(const[f,v]of m)o.set(f,avg(v));serieP.set(k,o)}
   todasF=[...porFecha.keys()].sort().reverse();
@@ -454,11 +503,11 @@ function productosDia(f,filtroS){
   for(const a of porFecha.get(f)||[]){if(filtroS&&a.s!==filtroS)continue;const o=g[a.p]??={p:a.p,rs:[],cats:new Set(),cals:new Set()};o.cats.add(a.c);o.rs.push(a);a.cal.forEach(x=>o.cals.add(x.k))}
   return Object.values(g).map(o=>{
     const cat=o.cats.has('1')?'1':[...o.cats].sort()[0],rs=o.rs.filter(a=>a.c===cat),md=avg(rs.map(a=>a.md));
-    return{p:o.p,c:cat,md,mn:Math.min(...rs.map(a=>a.mn??a.md)),mx:Math.max(...rs.map(a=>a.mx??a.md)),n:rs.length,cats:[...o.cats].sort(),cals:o.cals.size,cortes:rs.some(a=>a.co),d:cambio(md,previa(o.p,cat,f,filtroS)),m:filtroS?serieS.get(filtroS+'|'+o.p+'|'+cat):serieP.get(o.p+'|'+cat)};
+    return{est:rs.every(a=>a.est),p:o.p,c:cat,md,mn:Math.min(...rs.map(a=>a.mn??a.md)),mx:Math.max(...rs.map(a=>a.mx??a.md)),n:rs.length,cats:[...o.cats].sort(),cals:o.cals.size,cortes:rs.some(a=>a.co),d:cambio(md,previa(o.p,cat,f,filtroS)),m:filtroS?serieS.get(filtroS+'|'+o.p+'|'+cat):serieP.get(o.p+'|'+cat)};
   });
 }
 function tarjeta(i,k){
-  const tags=[...(i.cats.length>1||i.cats[0]!=='1'?i.cats.map(c=>`<span class="tag${c!=='1'?' c2':''}">${CAT[c]}</span>`):[]),i.cals?`<span class="tag">${i.cals} calibre${i.cals>1?"s":""}</span>`:'',i.cortes?'<span class="tag">cortes</span>':''].join('');
+  const tags=[...(i.cats.length>1||i.cats[0]!=='1'?i.cats.map(c=>`<span class="tag${c!=='1'?' c2':''}">${CAT[c]}</span>`):[]),i.cals?`<span class="tag">${i.cals} calibre${i.cals>1?"s":""}</span>`:'',i.cortes?'<span class="tag">cortes</span>':'',i.est?'<span class="tag">* sin cortes</span>':''].join('');
   return `<li class="row" data-p="${esc(i.p)}" style="animation-delay:${Math.min(k,12)*25}ms">
     <div class="r1">${icono(i.p)}<div><div class="nm">${esc(nombre(i.p))}</div><div class="meta">${cal}<span>${esc(fMedia(fecha))}${i.n?' · '+i.n+' coop.':''}</span></div><div class="tags">${tags}</div></div>
     <div class="px"><div class="big n">${eur(i.md)}<small> €/kg</small></div></div></div>
@@ -475,6 +524,7 @@ function pinta(){
   $('dot').className='dot'+(modo==='vivo'?' vivo':modo==='cache'?' off':'');
   const nP=new Set(hoy.map(r=>r.s)).size;
   $('estado').textContent=!ultima?'Cargando precios…':(modo==='vivo'?'En directo':modo==='cache'?'Sin conexión · precios guardados en el móvil':'Copia guardada'+(guardado?' a las '+hora(guardado):''))+' · comprobado a las '+hora(ultima)+(fecha?' · '+nP+' cooperativas':'')+(fecha&&fecha===fechas[0]&&fecha!==iso(new Date())?' · hoy aún no hay pizarra':'');
+  $('filtro').innerHTML=`Cooperativas: <b>${coopsSel&&coopsSel.length?esc(coopsSel.length>3?coopsSel.length+' seleccionadas':coopsSel.map(s=>fuentes[s]||s).join(', ')):'todas'}</b> · Precio: <b>${metodo==='c35'?'cortes 3º-5º':'media publicada'}</b> · cambiar`;
   const L=$('lista');
   for(const id of ['misbox','dest','fams','chead'])$(id).innerHTML='';
   $('coops').hidden=true;$('srch').hidden=false;
@@ -544,8 +594,8 @@ function detalle(p,refresco){
    <div class="kpi"><div>Media ${CAT[catSel]}<b class="n">${eur(md)} €</b></div><div>Mínimo<b class="n">${eur(Math.min(...rs.map(r=>r.mn??r.md)))} €</b></div><div>Máximo<b class="n">${eur(top)} €</b></div><div>Vs. anterior<b class="n">${d==null?'–':(d>0?'+':d<0?'−':'')+pct(d)}</b></div></div>`;
   $('dsub').innerHTML=`${cal} Pizarras del ${esc(fLarga(fecha))} · ${CAT[catSel]} categoría · de mayor a menor precio`;
   $('dt').innerHTML=rs.map((r,k)=>`<div class="cr"><div><div class="cn">${esc(fuentes[r.s]||r.s)}${k===0&&rs.length>1?' <span class="top1"><svg class="i"><use href="#i-award"/></svg>Mejor precio</span>':''}</div><div class="cd">${cal}${esc(fMedia(r.f))} · ${eur(r.mn)} – ${eur(r.mx)} €</div></div>
-    <div><div class="cp n">${eur(r.md)} €</div><div class="cm">${pill(cambio(r.md,previa(p,catSel,fecha,r.s)))}</div></div>
-    ${r.co?`<div class="ext">Cortes:${r.co.map((v,i)=>`<span class="cort${i<3?' t3':''}">${eur(v)}</span>`).join('')}<span>(en rojo, los 3 primeros)</span></div>`:''}
+    <div><div class="cp n">${eur(r.md)}${r.est?'*':''} €</div><div class="cm">${pill(cambio(r.md,previa(p,catSel,fecha,r.s)))}</div></div>
+    ${r.co?`<div class="ext">Cortes:${r.co.map((v,i)=>`<span class="cort${(metodo==='c35'?(r.co.length>=3?i>=2&&i<=4:i===r.co.length-1):i<3)?' t3':''}">${eur(v)}</span>`).join('')}<span>(en rojo, los que entran en el precio)</span></div>`:r.est?'<div class="ext est">* Esta pizarra no publica cortes: se muestra su media publicada</div>':''}
     ${r.cal.length?`<div class="ext">Calibres:${r.cal.map(x=>`<span class="calb">${esc(x.k)} <b>${eur(x.md)}</b></span>`).join('')}</div>`:''}
     <div class="bar"><i style="width:${Math.max(4,(r.md||0)/top*100).toFixed(1)}%"></i></div></div>`).join('');
   const sufijo='|'+p+'|'+catSel;
@@ -555,13 +605,14 @@ function detalle(p,refresco){
   $('cmp').value=cmpSel;if($('cmp').value!==cmpSel)cmpSel='';
   for(const b of $('rango').children)b.setAttribute('aria-pressed',b.dataset.r===rango);
   calcula();
+  tendencias();
   const av=avisos.find(a=>a.p===p);$('avs').value=av?.sube??'';$('avb').value=av?.baja??'';
   if(!AND)$('avsub').textContent='Los avisos funcionan en la app instalada en el móvil.';
   if(!$('det').classList.contains('on')){$('det').classList.add('on');$('det').scrollTop=0;document.body.style.overflow='hidden'}
-  preparaRango().then(dibuja);
+  preparaRango().then(()=>{dibuja();tendencias()});
 }
 function cierra(){abierto=null;$('det').classList.remove('on');document.body.style.overflow='';$('tip').style.display='none'}
-window.atras=()=>{if(abierto){cierra();return true}return false};
+window.atras=()=>{if($('aj').classList.contains('on')){$('aj').classList.remove('on');return true}if(abierto){cierra();return true}return false};
 let pendiente=null;
 window.abrir=p=>{if(fecha&&(porFecha.get(fecha)||[]).some(x=>x.p===p))detalle(p);else pendiente=p};
 
@@ -577,8 +628,33 @@ function desdeRango(){
   if(rango==='camp'){const d=dia(fecha),y=d.getMonth()>=7?d.getFullYear():d.getFullYear()-1;return y+'-08-01'}
   return iso(new Date(dia(fecha).getTime()-(+rango-1)*864e5));
 }
+function tendencias(){
+  const lim=iso(new Date(dia(fecha).getTime()-29*864e5)),ds=todasF.filter(f=>f<=fecha&&f>=lim).reverse();
+  const coops=[...new Set((porFecha.get(fecha)||[]).filter(a=>a.p===abierto&&a.c===catSel).map(a=>a.s))];
+  const fmt=d=>d==null?'–':(d>0?'+':d<0?'−':'')+pct(d);
+  const cls=d=>d==null||Math.abs(d)<1?'':d>0?'u':'d';
+  const html=coops.map(s=>{
+    const m=serieS.get(s+'|'+abierto+'|'+catSel),me=serieE.get(s+'|'+abierto+'|'+catSel);if(!m)return '';
+    const pts=ds.filter(f=>m.has(f)).map(f=>({f,v:m.get(f)}));if(!pts.length)return '';
+    const L=pts[pts.length-1],P=pts[pts.length-2];
+    const dD=P?cambio(L.v,P.v):null;
+    const t=dia(fecha).getTime(),en=(a,b)=>pts.filter(o=>{const x=(t-dia(o.f).getTime())/864e5;return x>=a&&x<b}).map(o=>o.v);
+    const dS=cambio(avg(en(0,7)),avg(en(7,14)));
+    let dM=null;if(pts.length>=4){const n=pts.length,xs=pts.map(o=>dia(o.f).getTime()/864e5),mx=avg(xs),my=avg(pts.map(o=>o.v));let a=0,b=0;pts.forEach((o,i)=>{a+=(xs[i]-mx)*(o.v-my);b+=(xs[i]-mx)**2});const pend=b?a/b:0;dM=my?pend*7/my*100:null}
+    const txtM=dM==null?'–':Math.abs(dM)<1?'Estable':dM>0?'Al alza':'A la baja';
+    const W=320,H=90,lo=Math.min(...pts.map(o=>o.v)),hi=Math.max(...pts.map(o=>o.v)),x=i=>4+i*(W-8)/Math.max(1,pts.length-1),y=v=>H-8-(hi===lo?.5:(v-lo)/(hi-lo))*(H-20);
+    const col=dM!=null&&dM<-1?'var(--down)':dM!=null&&dM>1?'var(--up)':'var(--acc)';
+    const sems=[];for(let k=4;k>=0;k--){const v=avg(en(k*7,k*7+7));sems.push({k,v})}
+    const smax=Math.max(...sems.map(o=>o.v||0))||1;
+    return `<div class="tc"><h4>${esc(fuentes[s]||s)}<span>${eur(L.v)} €</span></h4>
+      <div class="tend"><div class="${cls(dD)}">Día<b>${fmt(dD)}</b></div><div class="${cls(dS)}">Semana<b>${fmt(dS)}</b></div><div class="${cls(dM)}">Mes<b>${txtM}</b></div></div>
+      ${pts.length>1?`<svg class="mini" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map((o,i)=>x(i)+','+y(o.v)).join(' ')}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${pts.map((o,i)=>me&&me.get(o.f)?`<circle cx="${x(i)}" cy="${y(o.v)}" r="2.6" fill="var(--card)" stroke="${col}" stroke-width="1.5"/>`:`<circle cx="${x(i)}" cy="${y(o.v)}" r="2.2" fill="${col}"/>`).join('')}<text x="4" y="12" font-size="11" fill="var(--mut)">${eur(hi)}</text><text x="4" y="${H-1}" font-size="11" fill="var(--mut)">${eur(lo)}</text></svg>`:''}
+      <div class="sem">${sems.map(o=>`<div><b>${o.v==null?'':eur(o.v)}</b><i style="height:${o.v==null?0:Math.max(6,o.v/smax*42)}px"></i>${o.k===0?'Esta sem.':'−'+o.k+' sem.'}</div>`).join('')}</div></div>`;
+  }).join('');
+  $('tendc').innerHTML=html?html+(metodo==='c35'?'<p class="est">Puntos huecos: días sin cortes publicados, se usa la media publicada de la pizarra.</p>':''):'<p class="sub">Sin datos suficientes en el último mes.</p>';
+}
 async function preparaRango(){
-  const desde=desdeRango(),falta=meses.filter(m=>m>=desde.slice(0,7)&&m<=fecha.slice(0,7)&&!mesesCargados.has(m));
+  const d0=desdeRango(),d1=iso(new Date(dia(fecha).getTime()-35*864e5)),desde=d0<d1?d0:d1,falta=meses.filter(m=>m>=desde.slice(0,7)&&m<=fecha.slice(0,7)&&!mesesCargados.has(m));
   if(falta.length&&(!todasF.length||todasF[todasF.length-1]>desde)){await Promise.all(falta.map(cargaMes));reconstruye()}
 }
 const svg=$('graf');let puntos=null;
@@ -633,6 +709,25 @@ function guardaAvisos(){store.set('avisos',avisos);try{AND&&AND.guardarAvisos(JS
 function favToggle(p){favs.has(p)?favs.delete(p):favs.add(p);guardaFavs();toast(favs.has(p)?nombre(p)+' en Mis productos':nombre(p)+' quitado de Mis productos');pinta()}
 try{if(AND&&AND.leerAvisos){const a=JSON.parse(AND.leerAvisos()||'[]');if(Array.isArray(a)&&a.length)avisos=a}}catch(e){}
 
+// ---------- ajustes ----------
+function abreAjustes(){
+  const fs=[...todasFuentes].sort((a,b)=>(fuentes[a]||a).localeCompare(fuentes[b]||b,'es')),sel=new Set(coopsSel||[]);
+  $('ajLista').innerHTML=fs.map(s=>`<label class="opc"><input type="checkbox" value="${esc(s)}" ${!coopsSel||!coopsSel.length||sel.has(s)?'checked':''}><span>${esc(fuentes[s]||s)}</span></label>`).join('');
+  for(const r of document.querySelectorAll('input[name=met]'))r.checked=r.value===metodo;
+  $('aj').classList.add('on');
+}
+function guardaAjustes(){
+  const ch=[...$('ajLista').querySelectorAll('input:checked')].map(i=>i.value);
+  coopsSel=ch.length===todasFuentes.size?[]:ch;store.set('coops',coopsSel);
+  metodo=(document.querySelector('input[name=met]:checked')||{}).value||'c35';store.set('metodo',metodo);
+  try{AND&&AND.guardarCoops&&AND.guardarCoops(JSON.stringify(coopsSel))}catch(e){}
+  $('aj').classList.remove('on');reconstruye();pinta();toast('Ajustes guardados');
+}
+$('ajustes').onclick=abreAjustes;$('filtro').onclick=abreAjustes;$('ajOk').onclick=guardaAjustes;
+$('aj').onclick=e=>{if(e.target.id==='aj')$('aj').classList.remove('on')};
+$('ajAgro').onclick=()=>{for(const i of $('ajLista').querySelectorAll('input'))i.checked=i.value.startsWith('agroponiente')};
+$('ajTodas').onclick=()=>{for(const i of $('ajLista').querySelectorAll('input'))i.checked=true};
+
 // ---------- eventos ----------
 $('fecha').onchange=e=>{fecha=e.target.value;auto=fecha===fechas[0];pinta()};
 $('reload').onclick=()=>carga(true);
@@ -666,6 +761,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)carga()});
 setInterval(()=>{if(!document.hidden)carga()},5*60*1000);
 
 guardaFavs();
+try{AND&&AND.guardarCoops&&coopsSel&&AND.guardarCoops(JSON.stringify(coopsSel))}catch(e){}
 carga().catch(()=>{cargando=false;$('reload').classList.remove('gira');$('estado').textContent='No se pudieron cargar los precios. Pulsa actualizar.'});
 }
 </script>

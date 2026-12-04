@@ -8,7 +8,15 @@ App para ver cada día los precios de las subastas de las alhóndigas de Almerí
 - **Pizarra Almería** (pizarraalmeria.es): API pública con las pizarras diarias de CASI,
   Agroponiente, La Unión, Costa de Almería, Vega Cañada, Agroejido, Agrupa2, Unica y Agro San Isidro.
   Su aviso legal permite usar la API citando la entidad de cada cotización.
+- **Agrodigital** (agrodigital.es): todos los cortes de la subasta de 13 pizarras, entre ellas
+  Agroponiente Adra, El Golfo y Poniente. Solo guarda 7 días; el histórico de cortes se va
+  acumulando en `data/`. Su aviso legal pide autorización para reproducir sus contenidos:
+  esta app es de uso personal.
 - **Web de Agroejido**: los cortes de la subasta de sus centros.
+
+**Precio que muestra la app:** la media de los cortes 3º, 4º y 5º de cada pizarra. Si una
+pizarra no publica cortes, se usa su media publicada y se marca con *. En Ajustes se eligen
+las cooperativas (por defecto, los cuatro centros de Agroponiente).
 
 Cada producto se separa por variedad (Daniela, pera, rama, lamuyo, italiano…), categoría
 (1ª, 2ª, destrío) y calibre (G, GG, M, MM…). Precios orientativos en €/kg.

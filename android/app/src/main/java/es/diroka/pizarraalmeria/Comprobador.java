@@ -137,7 +137,8 @@ public class Comprobador extends JobService {
             String id = a.optString("p");
             JSONObject pr = prods.optJSONObject(id);
             if (pr == null) continue;
-            double m = pr.optDouble("m", Double.NaN);
+            double m = valor(ctx, pr, 0);
+            if (Double.isNaN(m)) continue;
             String nombre = a.optString("n", id);
             if (!a.isNull("sube") && m >= a.optDouble("sube") && !p.getBoolean("av|" + id + "|s|" + fecha, false)) {
                 avisa(ctx, 200 + i * 2, nombre + " sube a " + eur(m) + " €/kg",
@@ -153,6 +154,28 @@ public class Comprobador extends JobService {
         e.putString("resumen", res.toString());
         e.apply();
         WidgetFavoritos.refrescar(ctx);
+    }
+
+    /** Precio de un producto con las cooperativas elegidas en la app (idx 0 = hoy, 1 = sesión anterior). */
+    static double valor(Context ctx, JSONObject pr, int idx) {
+        try {
+            JSONArray sel = new JSONArray(prefs(ctx).getString("coops", "[]"));
+            JSONObject c = pr.optJSONObject("c");
+            if (sel.length() > 0 && c != null) {
+                double suma = 0;
+                int n = 0;
+                for (int i = 0; i < sel.length(); i++) {
+                    JSONArray v = c.optJSONArray(sel.getString(i));
+                    if (v != null && !v.isNull(idx)) {
+                        suma += v.getDouble(idx);
+                        n++;
+                    }
+                }
+                return n > 0 ? suma / n : Double.NaN;
+            }
+        } catch (Exception ignored) {
+        }
+        return pr.optDouble(idx == 0 ? "m" : "a", Double.NaN);
     }
 
     static String eur(double v) {

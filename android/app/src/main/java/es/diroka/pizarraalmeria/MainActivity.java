@@ -102,6 +102,12 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void guardarCoops(String json) {
+            Comprobador.prefs(MainActivity.this).edit().putString("coops", json).apply();
+            WidgetFavoritos.refrescar(MainActivity.this);
+        }
+
+        @JavascriptInterface
         public String leerAvisos() {
             return Comprobador.prefs(MainActivity.this).getString("avisos", "[]");
         }
