@@ -451,7 +451,7 @@ function productosDia(f,filtroS){
   });
 }
 function tarjeta(i,k){
-  const tags=[...(i.cats.length>1||i.cats[0]!=='1'?i.cats.map(c=>`<span class="tag${c!=='1'?' c2':''}">${CAT[c]}</span>`):[]),i.cals?`<span class="tag">${i.cals} calibres</span>`:'',i.cortes?'<span class="tag">cortes</span>':''].join('');
+  const tags=[...(i.cats.length>1||i.cats[0]!=='1'?i.cats.map(c=>`<span class="tag${c!=='1'?' c2':''}">${CAT[c]}</span>`):[]),i.cals?`<span class="tag">${i.cals} calibre${i.cals>1?"s":""}</span>`:'',i.cortes?'<span class="tag">cortes</span>':''].join('');
   return `<li class="row" data-p="${esc(i.p)}" style="animation-delay:${Math.min(k,12)*25}ms">
     <div class="r1">${icono(i.p)}<div><div class="nm">${esc(nombre(i.p))}</div><div class="meta">${cal}<span>${esc(fMedia(fecha))}${i.n?' · '+i.n+' coop.':''}</span></div><div class="tags">${tags}</div></div>
     <div class="px"><div class="big n">${eur(i.md)}<small> €/kg</small></div></div></div>
