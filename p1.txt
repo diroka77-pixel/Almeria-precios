@@ -1,0 +1,222 @@
+                 Región de Murcia                                                                                PRECIOS Y MERCADOS:
+                 Consejerı́a de Agua, Agricultura,                                                                           RESUMEN SEMANAL DE PRECIOS
+                 Ganaderı́a y Pesca
+                 Dirección General de Industria Alimentaria                                                                                             Semana:   48           Año:   2026
+
+                 y Cooperativismo Agrario
+Advertencia: Este documento contiene el tratamiento ESTADÍSTICO de las cotizaciones de cada producto agrı́cola y ganadero, obtenidas como consecuencia del seguimiento
+que realiza esta Unidad, por lo que las transacciones realizadas en los periodos de referencia, pueden haber sido realizadas a unas cotizaciones que no se correspondan con las
+aquı́ reflejadas. La información contenida en este documento es de carácter exclusivamente informativo, y de ningún modo posee carácter oficial, por lo que la Consejerı́a de Agua,
+Agricultura, Ganaderı́a y Pesca no se hace responsable de cualquier uso que se le pretenda dar, más allá del indicado.
+
+
+             CÍTRICOS
+             PRODUCTO                 VARIEDAD                    CATEGORÍA             POSICIÓN               MERCADO                 UNIDAD             MIN         MAX
+             Limón                   Fino                        Todo Limón.             s/árbol             R. de Murcia             euros/kg           0,30         0,38
+             Mandarina                Clementinas                                          s/árbol             R. de Murcia             euros/kg           0,30         0,50
+                                      Tempranas
+             Naranja                  Navelina/New Hall                                    s/árbol             R. de Murcia             euros/kg           0,23         0,28
+             Pomelo                   Rojo                                                 s/árbol             R. de Murcia             euros/kg           0,25         0,33
+
+
+
+
+             FLORES
+             PRODUCTO                 VARIEDAD                    CATEGORÍA             POSICIÓN               MERCADO                 UNIDAD             MIN         MAX
+             Clavel                   Monoflor                                         s/merc origen            R. de Murcia           euros/unidad         0,13         0,18
+             Crisantemo                                                                s/merc origen            R. de Murcia           euros/unidad         0,42         0,48
+             Gerbera                                                                   s/merc origen            R. de Murcia           euros/unidad         0,25         0,25
+             Gladiolo                                                                  s/merc origen            R. de Murcia           euros/unidad         0,40         0,55
+             Lilium                                                                    s/merc origen            R. de Murcia           euros/unidad         0,28         0,55
+             Margarita                                                                 s/merc origen            R. de Murcia           euros/unidad         0,44         0,48
+             Paniculata                                                                s/merc origen            R. de Murcia           euros/unidad         0,30         0,36
+             Poinsetia                Flor de Pascua                                   s/merc origen            R. de Murcia           euros/unidad         3,00         3,00
+             Rosa                                                                      s/merc origen            R. de Murcia           euros/unidad         0,30         0,40
+             Ruscu                                                                     s/merc origen            R. de Murcia           euros/unidad         0,22         0,22
+             Solidago                                                                  s/merc origen            R. de Murcia           euros/unidad         0,28         0,28
+             Statice                                                                   s/merc origen            R. de Murcia           euros/unidad         0,30         0,30
+
+
+
+
+             FRUTALES
+             PRODUCTO                 VARIEDAD                    CATEGORÍA             POSICIÓN               MERCADO                 UNIDAD             MIN         MAX
+             Almendra                 Comuna Ecológica                               s/alm agricultor          Mercamurcia              euros/kg           7,97         7,97
+             Almendra                 Común                                          s/alm agricultor          Mercamurcia              euros/kg           5,38         5,38
+             Almendra                 Desmayo Largueta                                s/alm agricultor          Mercamurcia              euros/kg           5,72         5,72
+             Almendra                 Ferragnes                                       s/alm agricultor          Mercamurcia              euros/kg           5,50         5,50
+             Almendra                 Garrigues                                       s/alm agricultor          Mercamurcia              euros/kg           5,52         5,52
+             Almendra                 Guara                                           s/alm agricultor          Mercamurcia              euros/kg           5,48         5,48
+             Almendra                 Marcona                                         s/alm agricultor          Mercamurcia              euros/kg           6,32         6,32
+             Almendra                 Ramillete                                       s/alm agricultor          Mercamurcia              euros/kg           5,54         5,54
+             Pitaya                                                                        s/árbol             R. de Murcia             euros/kg           0,80         2,20
+
+
+
+
+             PRODUCTOS GANADEROS
+             PRODUCTO                 VARIEDAD                    CATEGORÍA             POSICIÓN               MERCADO                 UNIDAD             MIN         MAX
+             Añojos                  de 281 a 320 kg/canal         Extra (E)             s/granja              Mercamurcia           euros/kg canal        6,60         6,60
+             Añojos                  de 281 a 320 kg/canal          1a (U)               s/granja              Mercamurcia           euros/kg canal        6,45         6,45
+             Añojos                  de 281 a 320 kg/canal         1a B (R)              s/granja              Mercamurcia           euros/kg canal        6,14         6,14
+             Añojos                  de 281 a 320 kg/canal          2a (O)               s/granja              Mercamurcia           euros/kg canal        5,97         5,97
+             Añojos                  de 321 a 370 kg/canal         Extra (E)             s/granja              Mercamurcia           euros/kg canal        6,59         6,59
+             Añojos                  de 321 a 370 kg/canal          2a (O)               s/granja              Mercamurcia           euros/kg canal        6,02         6,02
+             Añojos                  >370 kg/canal                 Extra (E)             s/granja              Mercamurcia           euros/kg canal        6,54         6,54
+             Añojos                  >370 kg/canal                  1a (U)               s/granja              Mercamurcia           euros/kg canal        6,39         6,39
+             Añojos                  >370 kg/canal                 1a B (R)              s/granja              Mercamurcia           euros/kg canal        6,16         6,16
+             Añojos                  >370 kg/canal                  2a (O)               s/granja              Mercamurcia           euros/kg canal        5,99         5,99
+             Cabritos                 de 7 a 9 kg de 1a vivo                              s/granja              Mercamurcia           euros/kg vivo         8,28         8,31
+             Conejo                   Joven                                               s/granja                  Reus                 euros/kg           2,80         2,80
+             Cordero                  de 10 a 12 kg vivo                                  s/granja              Mercamurcia           euros/kg vivo         9,99        10,05
+             Cordero                  de 12,1 a 15 kg vivo                                s/granja              Mercamurcia           euros/kg vivo         9,19         9,25
+
+
+
+                                                                                  Página 1 de 3
+                   Región de Murcia                                                                              PRECIOS Y MERCADOS:
+                   Consejerı́a de Agua, Agricultura,                                                                         RESUMEN SEMANAL DE PRECIOS
+                   Ganaderı́a y Pesca
+                   Dirección General de Industria Alimentaria                                                                                           Semana:   48           Año:   2026
+
+                   y Cooperativismo Agrario
+Advertencia: Este documento contiene el tratamiento ESTADÍSTICO de las cotizaciones de cada producto agrı́cola y ganadero, obtenidas como consecuencia del seguimiento
+que realiza esta Unidad, por lo que las transacciones realizadas en los periodos de referencia, pueden haber sido realizadas a unas cotizaciones que no se correspondan con las
+aquı́ reflejadas. La información contenida en este documento es de carácter exclusivamente informativo, y de ningún modo posee carácter oficial, por lo que la Consejerı́a de Agua,
+Agricultura, Ganaderı́a y Pesca no se hace responsable de cualquier uso que se le pretenda dar, más allá del indicado.
+
+
+
+
+             PRODUCTOS GANADEROS
+             PRODUCTO                   VARIEDAD                  CATEGORÍA             POSICIÓN               MERCADO                 UNIDAD             MIN         MAX
+             Cordero                    de 15,1 a 19 kg vivo                              s/granja              Mercamurcia           euros/kg vivo         7,73         7,79
+             Cordero                    de 19,1 a 23 kg vivo                              s/granja              Mercamurcia           euros/kg vivo         6,93         6,99
+             Cordero                    de 23,1 a 25,4 kg vivo                            s/granja              Mercamurcia           euros/kg vivo         6,68         6,74
+             Cordero                    de 25,5 a 28 kg vivo                              s/granja              Mercamurcia           euros/kg vivo         6,42         6,48
+             Cordero                    de 28,1 a 32 kg vivo                              s/granja              Mercamurcia           euros/kg vivo         5,97         6,03
+             Cordero                    d 19 a 25 kg vivo                                 s/granja              Mercamurcia           euros/kg vivo         6,74         7,79
+             Cordero                    d 25 a 32 kg vivo                                 s/granja              Mercamurcia           euros/kg vivo         6,03         6,42
+             Huevos                     Blancos                     L-Grandes             s/granja                  Reus               euros/docena         2,74         2,74
+             Huevos                     Blancos                   M-Medianos              s/granja                  Reus               euros/docena         2,43         2,43
+             Huevos                     Morenos                     L-Grandes             s/granja                  Reus               euros/docena         2,74         2,74
+             Huevos                     Morenos                   M-Medianos              s/granja                  Reus               euros/docena         2,43         2,43
+             Leche                      de cabra                                          s/granja              R. de Murcia            euros/litro         1,12         1,22
+             Pollo                                                                        s/granja                  Reus                 euros/kg           1,33         1,33
+             Porcino                    Lechón 20 kg                Selecto              s/granja              Mercamurcia            euros/unidad        36,00        36,00
+             Porcino                    Lechón 20 kg                Normal               s/granja              Mercamurcia            euros/unidad        27,00        27,00
+             Porcino                                                 Selecto              s/granja              Mercamurcia           euros/kg vivo         1,10         1,10
+             Porcino                                                 Normal               s/granja              Mercamurcia           euros/kg vivo         1,09         1,09
+             Porcino                                                  Graso               s/granja              Mercamurcia           euros/kg vivo         1,08         1,08
+             Terneras                   de 180 a 230 kg/canal       Extra (E)             s/granja              Mercamurcia           euros/kg canal        7,49         7,49
+             Terneras                   de 180 a 230 kg/canal        1a (U)               s/granja              Mercamurcia           euros/kg canal        7,34         7,34
+             Terneras                   de 180 a 230 kg/canal       1a B (R)              s/granja              Mercamurcia           euros/kg canal        6,91         6,91
+             Terneras                   de 180 a 230 kg/canal        2a (O)               s/granja              Mercamurcia           euros/kg canal        6,54         6,54
+             Terneras                   de 230 a 280 kg/canal       Extra (E)             s/granja              Mercamurcia           euros/kg canal        7,44         7,44
+             Terneras                   de 230 a 280 kg/canal        2a (O)               s/granja              Mercamurcia           euros/kg canal        6,80         6,80
+             Terneras                   >280 kg/ canal              Extra (E)             s/granja              Mercamurcia           euros/kg canal        7,25         7,25
+             Terneras                   >280 kg/ canal               1a (U)               s/granja              Mercamurcia           euros/kg canal        7,10         7,10
+             Terneras                   >280 kg/ canal              1a B (R)              s/granja              Mercamurcia           euros/kg canal        6,84         6,84
+             Terneras                   >280 kg/ canal               2a (O)               s/granja              Mercamurcia           euros/kg canal        6,67         6,67
+             V. Añojos                 de 321 a 370 kg/canal        1a (U)               s/granja              Mercamurcia           euros/kg canal        6,44         6,44
+             V. Añojos                 de 321 a 370 kg/canal       1a B (R)              s/granja              Mercamurcia           euros/kg canal        6,21         6,21
+             V. Terneras                de 230 a 280 kg/canal        1a (U)               s/granja              Mercamurcia           euros/kg canal        7,29         7,29
+             V. Terneras                de 230 a 280 kg/canal       1a B (R)              s/granja              Mercamurcia           euros/kg canal        6,99         6,99
+
+
+
+
+             HORTALIZAS
+             PRODUCTO                   VARIEDAD                  CATEGORÍA             POSICIÓN               MERCADO                 UNIDAD             MIN         MAX
+             Acelga                                                                        s/finca              R. de Murcia             euros/kg           0,60         0,80
+             Ajo                        Seco                                               s/finca              R. de Murcia             euros/kg           1,00         1,30
+             Alcachofa                  Gorda                      Exportación        s/merc origen            R. de Murcia             euros/kg           0,84         1,73
+             Alcachofa                  Pequeña                      Plaza            s/merc origen            R. de Murcia             euros/kg           1,06         2,55
+             Alcachofa                  Industria                                      s/merc origen            R. de Murcia             euros/kg           0,30         0,55
+             Apio                       Verde                        Primera               s/finca              R. de Murcia           euros/unidad         0,25         0,32
+             Batata                                                                    s/merc origen            R. de Murcia             euros/kg           0,61         0,85
+             Berenjena                  Blanca                                         s/merc origen            R. de Murcia             euros/kg           0,55         0,97
+             Berenjena                                                                 s/merc origen            R. de Murcia             euros/kg           0,31         0,53
+             Bróculi                                              Exportación        s/merc origen            R. de Murcia             euros/kg           0,42         0,73
+             Calabacı́n                                               Todas            s/merc origen            R. de Murcia             euros/kg           0,18         0,86
+             Coliflor                                                                      s/finca              R. de Murcia           euros/unidad         0,50         1,00
+             Cilantro                                                                      s/finca              R. de Murcia          euros/manojo          0,12         0,15
+             Col lisa                                                                      s/finca              R. de Murcia           euros/unidad         0,45         0,65
+             Col rizada                                                                    s/finca              R. de Murcia           euros/unidad         0,50         0,70
+
+
+
+
+                                                                                  Página 2 de 3
+                 Región de Murcia                                                                                PRECIOS Y MERCADOS:
+                 Consejerı́a de Agua, Agricultura,                                                                           RESUMEN SEMANAL DE PRECIOS
+                 Ganaderı́a y Pesca
+                 Dirección General de Industria Alimentaria                                                                                             Semana:    48            Año:   2026
+
+                 y Cooperativismo Agrario
+Advertencia: Este documento contiene el tratamiento ESTADÍSTICO de las cotizaciones de cada producto agrı́cola y ganadero, obtenidas como consecuencia del seguimiento
+que realiza esta Unidad, por lo que las transacciones realizadas en los periodos de referencia, pueden haber sido realizadas a unas cotizaciones que no se correspondan con las
+aquı́ reflejadas. La información contenida en este documento es de carácter exclusivamente informativo, y de ningún modo posee carácter oficial, por lo que la Consejerı́a de Agua,
+Agricultura, Ganaderı́a y Pesca no se hace responsable de cualquier uso que se le pretenda dar, más allá del indicado.
+
+
+
+
+             HORTALIZAS
+             PRODUCTO                 VARIEDAD                    CATEGORÍA             POSICIÓN               MERCADO                 UNIDAD             MIN          MAX
+             Espinaca                                                                      s/finca              R. de Murcia             euros/kg           1,45          1,54
+             Escarola                                                                      s/finca              R. de Murcia           euros/unidad         0,30          0,40
+             Guisante                 Negret                                               s/finca              R. de Murcia             euros/kg           1,39          5,18
+             Haba                     Tierna                                           s/merc origen            R. de Murcia             euros/kg           0,94          1,81
+             Hinojo                                                                        s/finca              R. de Murcia             euros/kg           0,55          0,65
+             Judia Verde              Fina                                             s/merc origen            R. de Murcia             euros/kg           2,41          2,71
+             Lechuga                  Baby                                                 s/finca              R. de Murcia           euros/unidad         0,08          0,15
+             Lechuga                  Iceberg                                              s/finca              R. de Murcia           euros/unidad         0,12          0,28
+             Lechuga                  Romana                                               s/finca              R. de Murcia           euros/unidad         0,14          0,24
+             Patata                   Spunta                                               s/finca              R. de Murcia             euros/kg           0,55          0,70
+             Pepino Español                                         Primera           s/merc origen            R. de Murcia             euros/kg           0,67          1,51
+             Pimiento                 Padrón                                          s/merc origen            R. de Murcia             euros/kg           1,51          1,78
+             Perejil                                                                       s/finca              R. de Murcia          euros/manojo          0,15          0,18
+             Romanescu                                                                     s/finca              R. de Murcia             euros/kg           0,50          0,70
+             Tomate                   Asurcado pintón                                 s/merc origen            R. de Murcia             euros/kg           0,54          1,14
+             Tomate                   Cereza                                           s/merc origen            R. de Murcia             euros/kg           1,75          2,20
+             Tomate                   Pera                                             s/merc origen            R. de Murcia             euros/kg           0,38          0,65
+             Tomate                   Redondo liso rojo                                s/merc origen            R. de Murcia             euros/kg           0,15          0,30
+
+
+
+
+             OTROS PRODUCTOS
+             PRODUCTO                 VARIEDAD                    CATEGORÍA             POSICIÓN               MERCADO                 UNIDAD             MIN          MAX
+             Aceite Oliva Virgen      Extra de <0.8o                                   s/merc origen            R. de Murcia             euros/kg           3,12          3,12
+             Aceite Oliva Virgen      de 0.8o a 2o                                     s/merc origen            R. de Murcia             euros/kg           2,87          2,87
+             Aceite Oliva Virgen      de > 2o                                          s/merc origen            R. de Murcia             euros/kg           2,80          2,80
+             Avena                                                                     s/merc origen            R. de Murcia             euros/kg           0,19          0,19
+             Cebada                   Caballar                                         s/merc origen            R. de Murcia             euros/kg           0,22          0,22
+             Centeno                                                                   s/merc origen            R. de Murcia             euros/kg           0,21          0,21
+             Girasol                  Aceite refinado alto           Granel            s/merc origen            R. de Murcia          euros/tonelada       1.650,00 1.650,00
+                                      oleı́co                                                                                             granel
+             Girasol                  Aceite refinado                Granel            s/merc origen            R. de Murcia          euros/tonelada       1.510,00 1.510,00
+                                      convencional                                                                                        granel
+             Pimiento de cáscara     Secado con rabo                                  s/merc origen            R. de Murcia             euros/kg           5,15          5,25
+             Pimiento de cáscara     Secado sin rabo                                  s/merc origen            R. de Murcia             euros/kg          10,30         10,50
+             Soja                     Aceite soja refinado           Granel            s/merc origen            R. de Murcia          euros/tonelada       1.390,00 1.390,00
+                                                                                                                                          granel
+             Soja                     Torta de soja                  Granel            s/merc origen            R. de Murcia          euros/tonelada       465,00        465,00
+                                                                                                                                          granel
+             Trigo                    Panificable                                      s/merc origen            R. de Murcia             euros/kg           0,23          0,23
+
+
+
+
+             VINO
+             PRODUCTO                 VARIEDAD                    CATEGORÍA             POSICIÓN               MERCADO                 UNIDAD             MIN          MAX
+             Vino                     Tinto                                         s/bodega/hectolitro             Bullas           euros/100 litros      54,00         58,00
+             Vino                     Tinto                                         s/bodega/hectolitro            Jumilla           euros/100 litros      45,10         58,80
+             Vino                     Tinto                                         s/bodega/hectolitro             Yecla            euros/100 litros      44,40         54,60
+
+
+
+
+                                                                                  Página 3 de 3
+
