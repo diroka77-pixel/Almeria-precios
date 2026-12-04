@@ -30,6 +30,7 @@ jobs:
           profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
+            sleep 90
             adb logcat -c
             adb install -r /tmp/p/app.apk
             adb shell am start -W -n es.diroka.pizarraalmeria/.MainActivity || true
