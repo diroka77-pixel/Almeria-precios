@@ -36,6 +36,7 @@ AGROEJIDO = "https://www.agroejido.com/es/pizarra-de-precios?lugar="
 UA = "pizarra-personal/2.0 (app personal de consulta)"
 DIAS_APP = 45
 DIAS_REFRESCO = 21   # días que se vuelven a pedir en cada pasada
+VERSION = 3          # si cambia, se rehace todo el histórico
 
 
 # ---------------------------------------------------------------- descargas
@@ -112,7 +113,10 @@ def sin_acentos(t):
 # Sinónimos tras limpiar el nombre (en minúsculas y sin acentos)
 SINONIMOS = {
     "berenjena negra": "berenjena larga", "berenjena": "berenjena larga",
+    "berenjena larga negra": "berenjena larga", "berenjena larga (negra)": "berenjena larga",
     "berenjena larga rayada": "berenjena rayada", "berenjena reyada": "berenjena rayada",
+    "berenjena reayada": "berenjena rayada", "berenjena rayada blanca": "berenjena rayada",
+    "berenjena rayada (blanca)": "berenjena rayada",
     "calabacin": "calabacin fino",
     "pepino corto": "pepino espanol", "pepino": "pepino almeria",
     "pimiento italiano": "pimiento italiano verde",
@@ -123,14 +127,18 @@ SINONIMOS = {
     "pimiento morron avenado": "pimiento california avenado",
     "tomate ramo": "tomate rama", "tomate cereza (cherry)": "tomate cherry",
     "tomate cereza": "tomate cherry", "tomate liso": "tomate liso (bola)",
+    "tomate long life": "tomate larga vida", "tomate pink start": "tomate pink star",
     "otros asurcados": "tomate asurcado", "tirabeques": "tirabeque",
     "guisantes": "guisante", "gisante": "guisante",
-    "judia perona": "judia perona larga",
+    "judia perona": "judia perona larga", "judia strike": "judia stryke",
+    "tomate asurcado l vida": "tomate asurcado larga vida", "verd tipif morr": "pimiento morron tipificado",
 }
 ABREV = [(r"^p\.\s*", "pimiento "), (r"^t\.\s*", "tomate "), (r"\bamar\.?$", "amarillo"),
-         (r"\bcalif\.?\b", "california")]
+         (r"\bcalif\.?\b", "california"), (r"\btomate asur\b", "tomate asurcado"),
+         (r"\bl vida\b", "larga vida")]
 CALIBRES = {"g": "G", "gg": "GG", "ggg": "GGG", "m": "M", "mm": "MM", "mmm": "MMM",
             "c": "C", "p": "P", "gordo": "Gordo", "grueso": "Gordo"}
+PRESENTACION = {"carton": "cartón", "granel": "granel", "caja": "caja"}
 
 
 def separa(raw, categoria=None):
@@ -147,11 +155,25 @@ def separa(raw, categoria=None):
     t = re.sub(r"(^|\s)(1[ºªoa]|2[ºªoa]|i{1,2}|primera|segunda|categoria|destrio|extrio)(?=\s|$)", " ", t)
     for pat, rep in ABREV:
         t = re.sub(pat, rep, t)
+    t = re.sub(r"[.,;]+(\s|$)", " ", t)
     t = re.sub(r"\s+", " ", t).strip()
-    cal = ""
     partes = t.split(" ")
-    if len(partes) > 2 and partes[-1] in CALIBRES:
-        cal = CALIBRES[partes.pop()]
+    extra = []
+    while len(partes) > 2:
+        w = partes[-1]
+        m = re.fullmatch(r"(\d+)-?(g{1,3}|m{1,3}|c)", w)
+        if w in PRESENTACION:
+            extra.insert(0, PRESENTACION[partes.pop()])
+        elif w in CALIBRES:
+            extra.insert(0, CALIBRES[partes.pop()])
+        elif m:
+            partes.pop()
+            extra.insert(0, m.group(1) + " " + m.group(2).upper())
+        elif re.fullmatch(r"\d+", w) and len(partes) > 3 and partes[-2] in CALIBRES:
+            extra.insert(0, partes.pop())
+        else:
+            break
+    cal = " ".join(extra)
     t = " ".join(partes)
     t = SINONIMOS.get(t, t)
     slug = re.sub(r"[^a-z0-9]+", "-", t).strip("-")
@@ -165,7 +187,10 @@ ACENTOS = {"calabacin": "calabacín", "almeria": "Almería", "judia": "judía", 
            "daniela": "Daniela", "palermo": "Palermo", "helda": "Helda", "emerite": "Emerite",
            "stryke": "Stryke", "xera": "Xera", "tabella": "Tabella", "pinton": "pintón",
            "beef": "beef", "rambo": "Rambo", "rebelion": "Rebelión", "pink": "pink",
-           "limon": "limón", "categoria": "categoría"}
+           "limon": "limón", "categoria": "categoría", "corazon": "corazón",
+           "marron": "marrón", "purpura": "púrpura", "brasilena": "brasileña", "galia": "Galia",
+           "cantaloup": "cantaloup", "barbastro": "Barbastro", "cherokee": "Cherokee", "tomachoc": "Tomachoc",
+           "potomac": "Potomac", "habanero": "habanero"}
 
 
 def nombre_bonito(slug):
@@ -207,7 +232,15 @@ def lee_historico():
 def main():
     hoy = datetime.date.today()
     os.makedirs(HIST, exist_ok=True)
-    primera_vez = not os.path.exists(os.path.join(HIST, "indice.json"))
+    try:
+        with open(os.path.join(DATA, "ultimos.json"), encoding="utf-8") as fh:
+            version_ant = json.load(fh).get("version")
+    except (OSError, ValueError):
+        version_ant = None
+    primera_vez = not os.path.exists(os.path.join(HIST, "indice.json")) or version_ant != VERSION
+    if primera_vez:
+        for viejo in glob.glob(os.path.join(HIST, "*.json")):
+            os.remove(viejo)
     desde = None if primera_vez else (hoy - datetime.timedelta(days=DIAS_REFRESCO)).isoformat()
 
     api = filas_api(desde)
@@ -221,8 +254,7 @@ def main():
     try:
         with open(os.path.join(DATA, "ultimos.json"), encoding="utf-8") as fh:
             prev = json.load(fh)
-        fuentes.update(prev.get("fuentes", {}))
-        alias.update(prev.get("alias", {}))
+        fuentes.update(dict(prev.get("fuentes", [])))
     except (OSError, ValueError):
         pass
 
@@ -288,7 +320,7 @@ def main():
     for (f, *_), r in sorted(recientes.items(), reverse=True):
         dias[f].append([si[r[0]], pi[r[1]]] + r[2:])
     ultimos = {
-        "version": 2,
+        "version": VERSION,
         "origen": "Pizarra Almería (pizarraalmeria.es) y web de Agroejido; cada cotización es de la entidad que la publica",
         "fuentes": [[s, fuentes.get(s, s)] for s in fids],
         "productos": [[p, nombre_bonito(p), familia(p)] for p in prods],
