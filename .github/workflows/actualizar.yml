@@ -1,0 +1,36 @@
+name: Actualizar precios
+
+on:
+  schedule:
+    # Cada 15 minutos de lunes a sábado en horario de subasta (hora UTC:
+    # 8-14 UTC son las 9-15 h en invierno y las 10-16 h en verano en España)
+    - cron: "*/15 8-14 * * 1-6"
+    # Una pasada de repaso por la tarde, todos los días
+    - cron: "30 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-precios
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar precios
+        run: python3 actualizar.py
+      - name: Guardar si hay cambios
+        run: |
+          git config user.name "actualizador-precios"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/precios.json
+          if git diff --cached --quiet; then
+            echo "Nada nuevo"
+          else
+            git commit -m "Precios $(date -u '+%Y-%m-%d %H:%M') UTC"
+            git push
+          fi

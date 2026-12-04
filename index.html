@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14322b">
+<title>Pizarra Almería</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta diaria de trabajo, directa y sin adornos
+   IDEA: la pizarra de la alhóndiga: tablero verde oscuro y cifras grandes en tiza
+   PICTURE: la lista de precios del día es la imagen; el detalle añade la gráfica de sesiones
+   COLOUR and TYPE: verde pizarra, blanco tiza, rojo tomate; claro = plástico de invernadero. Barlow Condensed + Barlow
+   LAYOUT: una columna para el móvil, cabecera fija con sesión y pestañas */
+:root{color-scheme:light dark;--bg:light-dark(#f2f4ef,#0e231f);--card:light-dark(#fff,#15302a);--ink:light-dark(#12221d,#eef3ea);--mut:light-dark(#5a6a63,#9db3a9);--line:light-dark(#dbe3da,#23443d);--board:#14322b;--chalk:#f4f6ef;--acc:#e2412b;--up:light-dark(#1d7a3c,#7dd39a);--down:light-dark(#c0331f,#ff8b74)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.n{font-family:"Barlow Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--board);color:var(--chalk);box-shadow:0 2px 10px #0004}
+.top{display:flex;align-items:center;gap:10px;padding:12px 0 6px}
+h1{margin:0;font:700 26px/1.05 "Barlow Condensed",sans-serif;flex:1}
+#fecha{background:#ffffff14;border:1px solid #ffffff33;border-radius:10px;padding:8px 10px;min-height:44px;color:var(--chalk);max-width:58vw}
+#fecha option{color:#111}
+#reload{background:none;border:1px solid #ffffff33;border-radius:10px;min-width:44px;min-height:44px;color:var(--chalk);cursor:pointer;font-size:20px}
+.tabs{display:flex;gap:6px;padding:4px 0 10px}
+.tabs button{flex:1;min-height:44px;border:0;border-radius:10px;background:#ffffff12;color:var(--chalk);font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--chalk);color:var(--board)}
+#estado{font-size:13px;color:var(--mut);padding:8px 0 0}
+#estado b{color:var(--ink)}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <h1>Pizarra Almería</h1>
+      <select id="fecha" aria-label="Sesión"></select>
+      <button id="reload" aria-label="Actualizar" title="Actualizar">↻</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-prod" aria-selected="true">Por producto</button>
+      <button role="tab" id="t-coop" aria-selected="false">Por cooperativa</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.tools{display:flex;gap:8px;padding:12px 0 4px;flex-wrap:wrap}
+#q{flex:1;min-width:180px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);font-size:16px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--board);color:var(--chalk);border-color:var(--board)}
+.list{list-style:none;margin:6px 0 24px;padding:0}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;padding:8px 12px 8px 4px;cursor:pointer}
+.star{width:40px;height:44px;border:0;background:none;font-size:20px;color:var(--mut);cursor:pointer}
+.star[aria-pressed=true]{color:var(--acc)}
+.nm{font-weight:600;line-height:1.2}
+.sub{font-size:13px;color:var(--mut)}
+.px{text-align:right}
+.big{font:700 28px/1 "Barlow Condensed",sans-serif}
+.big small{font-size:14px;font-weight:500;color:var(--mut)}
+.up{color:var(--up)}.down{color:var(--down)}
+.empty{padding:40px 10px;text-align:center;color:var(--mut)}
+</style>
+<main class="wrap">
+  <p id="estado">Cargando precios…</p>
+  <div class="tools"><input id="q" type="search" placeholder="Buscar producto" aria-label="Buscar producto"></div>
+  <div class="chips" id="coops" hidden></div>
+  <ul class="list" id="lista"></ul>
+</main>
+
+<style>
+#det{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;display:none}
+#det.on{display:block}
+.dh{background:var(--board);color:var(--chalk);padding:12px 0 18px}
+.dh button{min-height:44px;background:none;border:1px solid #ffffff33;border-radius:10px;color:var(--chalk);padding:0 14px;cursor:pointer}
+.dh h2{font:700 32px/1.05 "Barlow Condensed",sans-serif;margin:14px 0 4px;text-wrap:balance}
+.kpi{display:flex;gap:22px;flex-wrap:wrap;margin-top:6px}
+.kpi div{font-size:13px;opacity:.8}.kpi b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif;opacity:1}
+.fig{position:relative;height:220px;margin:16px 0 4px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+h3{font:700 20px/1.2 "Barlow Condensed",sans-serif;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:right}
+th{font-size:13px;color:var(--mut);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+.note{font-size:13px;color:var(--mut);margin:14px 0 40px}
+</style>
+<section id="det" aria-modal="true" role="dialog">
+  <div class="dh"><div class="wrap" id="dh"></div></div>
+  <div class="wrap">
+    <h3>Media de las pizarras, últimas sesiones</h3>
+    <div class="fig"><svg id="graf" role="img" aria-label="Gráfica de precios"></svg></div>
+    <h3 id="dt-t">Por cooperativa</h3>
+    <table><thead><tr><th>Pizarra</th><th>Mín.</th><th>Media</th><th>Máx.</th></tr></thead><tbody id="dt"></tbody></table>
+    <p class="note">Precios en €/kg. La media es la media simple de las medias de cada pizarra. Cada cotización es de la entidad que la publica; recogidas por <a href="https://pizarraalmeria.es">Pizarra Almería</a>. Información orientativa.</p>
+  </div>
+</section>
+
+<script>
+{
+const API='https://pizarraalmeria.es/api/precios?naturaleza=cotizacion&orden=desc&limite=4000';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=v=>v==null||isNaN(v)?'–':v.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+const avg=a=>{a=a.filter(v=>v!=null&&!isNaN(v));return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
+const dia=f=>{const[y,m,d]=f.split('-').map(Number);return new Date(y,m-1,d)};
+const fLarga=f=>dia(f).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+const fCorta=f=>dia(f).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+const ACENTOS={calabacin:'calabacín',almeria:'Almería',judia:'judía',melon:'melón',sandia:'sandía',brocoli:'brócoli',frances:'francés',espanol:'español',holandes:'holandés',california:'California',limon:'limón',platano:'plátano',calabacines:'calabacines',categoria:'categoría',raf:'RAF',cherry:'cherry'};
+const nice=id=>{const s=String(id).split('-').map(w=>ACENTOS[w]||w).join(' ');return s.charAt(0).toUpperCase()+s.slice(1)};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let filas=[],fuentes={},productos={},fechas=[],fecha=null,vista=store.get('vista','prod'),coop=store.get('coop',null),q='',favs=new Set(store.get('favs',[])),abierto=null,info='';
+
+function normaliza(rows){
+  return rows.map(r=>Array.isArray(r)?{f:r[0],s:r[1],p:r[2],mn:r[3],md:r[4],mx:r[5]}:r);
+}
+async function cargaArchivo(){
+  const r=await fetch('data/precios.json?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error('sin archivo');
+  const d=await r.json();
+  Object.assign(fuentes,d.fuentes||{});Object.assign(productos,d.productos||{});
+  return {filas:normaliza(d.filas||[]),gen:d.generado};
+}
+async function cargaVivo(){
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),9000);
+  try{
+    const r=await fetch(API,{signal:ctl.signal});if(!r.ok)throw 0;
+    const d=await r.json();
+    const lista=Array.isArray(d)?d:(d.datos||d.data||d.filas||d.resultados||Object.values(d).find(v=>Array.isArray(v)&&v.length&&typeof v[0]==='object')||[]);
+    const out=[];
+    for(const x of lista){
+      if(!x.fecha||!x.fuente_id||!x.producto_id)continue;
+      fuentes[x.fuente_id]=x.fuente_nombre||x.fuente_id;
+      if(!productos[x.producto_id])productos[x.producto_id]=x.producto_raw||x.producto_id;
+      const n=v=>v==null||v===''?null:+v;
+      out.push({f:String(x.fecha).slice(0,10),s:x.fuente_id,p:x.producto_id,mn:n(x.precio_min),md:n(x.precio_medio),mx:n(x.precio_max)});
+    }
+    return out;
+  }finally{clearTimeout(t)}
+}
+async function carga(){
+  $('estado').textContent='Cargando precios…';
+  const [a,v]=await Promise.allSettled([cargaArchivo(),cargaVivo()]);
+  const base=a.status==='fulfilled'?a.value.filas:[];
+  const vivo=v.status==='fulfilled'?v.value:[];
+  const fv=new Set(vivo.map(r=>r.f));
+  filas=[...vivo,...base.filter(r=>!fv.has(r.f))];
+  fechas=[...new Set(filas.map(r=>r.f))].sort().reverse();
+  if(!fecha||!fechas.includes(fecha))fecha=fechas[0]||null;
+  const gen=a.status==='fulfilled'&&a.value.gen?new Date(a.value.gen).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):null;
+  info=vivo.length?'en directo':(gen?'guardado '+gen:'');
+  $('fecha').innerHTML=fechas.map(f=>`<option value="${esc(f)}">${esc(fCorta(f))}</option>`).join('');
+  if(fecha)$('fecha').value=fecha;
+  pinta();
+}
+
+function delDia(f){return filas.filter(r=>r.f===f)}
+function previa(p,f,s){
+  for(const g of fechas){if(g>=f)continue;const rs=filas.filter(r=>r.f===g&&r.p===p&&(!s||r.s===s));if(rs.length)return avg(rs.map(r=>r.md))}
+  return null;
+}
+function delta(a,b){
+  if(a==null||b==null||!b)return '';
+  const d=(a-b)/b*100;if(Math.abs(d)<0.5)return '<span class="sub">= igual</span>';
+  return d>0?`<span class="up">▲ ${eur(Math.abs(d))}%</span>`:`<span class="down">▼ ${eur(Math.abs(d))}%</span>`;
+}
+const nombre=p=>nice(p);
+
+function pinta(){
+  $('t-prod').setAttribute('aria-selected',vista==='prod');$('t-coop').setAttribute('aria-selected',vista==='coop');
+  const hoy=fecha?delDia(fecha):[];
+  const nP=new Set(hoy.map(r=>r.s)).size;
+  $('estado').innerHTML=fecha?`Sesión del <b>${esc(fLarga(fecha))}</b> · ${nP} pizarras${info?' · '+esc(info):''}`:'';
+  const L=$('lista');
+  if(!fecha){$('coops').hidden=true;L.innerHTML='<li class="empty">Todavía no hay precios. Si acabas de crear la app, lanza la actualización en la pestaña Actions de GitHub y vuelve en un par de minutos.</li>';return}
+  let items;
+  if(vista==='prod'){
+    $('coops').hidden=true;
+    const g={};for(const r of hoy)(g[r.p]??=[]).push(r);
+    items=Object.entries(g).map(([p,rs])=>{
+      const md=avg(rs.map(r=>r.md));
+      return {p,nm:nombre(p),md,mn:Math.min(...rs.map(r=>r.mn??r.md).filter(v=>v!=null)),mx:Math.max(...rs.map(r=>r.mx??r.md).filter(v=>v!=null)),sub:`${rs.length} pizarra${rs.length>1?'s':''}`,prev:previa(p,fecha)};
+    });
+  }else{
+    const cs=[...new Set(hoy.map(r=>r.s))].sort((a,b)=>(fuentes[a]||a).localeCompare(fuentes[b]||b));
+    if(!cs.includes(coop))coop=cs[0];
+    $('coops').hidden=false;
+    $('coops').innerHTML=cs.map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===coop}">${esc(fuentes[c]||c)}</button>`).join('');
+    items=hoy.filter(r=>r.s===coop).map(r=>({p:r.p,nm:nombre(r.p),md:r.md,mn:r.mn,mx:r.mx,sub:'',prev:previa(r.p,fecha,coop)}));
+  }
+  const qq=q.trim().toLowerCase();
+  if(qq)items=items.filter(i=>i.nm.toLowerCase().includes(qq)||i.p.includes(qq));
+  items.sort((a,b)=>(favs.has(b.p)-favs.has(a.p))||a.nm.localeCompare(b.nm,'es'));
+  L.innerHTML=items.length?items.map(i=>`<li class="row" data-p="${esc(i.p)}">
+    <button class="star" data-f="${esc(i.p)}" aria-pressed="${favs.has(i.p)}" aria-label="Favorito">${favs.has(i.p)?'★':'☆'}</button>
+    <div><div class="nm">${esc(i.nm)}</div><div class="sub n">${isFinite(i.mn)&&i.mn!=null?eur(i.mn)+' – '+eur(i.mx)+' €':''}${i.sub?' · '+esc(i.sub):''}</div></div>
+    <div class="px"><div class="big n">${eur(i.md)}<small> €</small></div><div class="sub n">${delta(i.md,i.prev)}</div></div></li>`).join('')
+    :'<li class="empty">No hay productos que coincidan.</li>';
+  if(abierto)detalle(abierto);
+}
+
+function detalle(p){
+  abierto=p;
+  const hoy=filas.filter(r=>r.f===fecha&&r.p===p).sort((a,b)=>(b.md??0)-(a.md??0));
+  const md=avg(hoy.map(r=>r.md));
+  $('dh').innerHTML=`<button id="cerrar">← Volver</button><h2>${esc(nombre(p))}</h2><div class="sub" style="color:#cfe0d6">${esc(fLarga(fecha))}</div>
+   <div class="kpi"><div>Media<b class="n">${eur(md)} €</b></div><div>Mínimo<b class="n">${eur(Math.min(...hoy.map(r=>r.mn??r.md)))}</b></div><div>Máximo<b class="n">${eur(Math.max(...hoy.map(r=>r.mx??r.md)))}</b></div></div>`;
+  $('dt').innerHTML=hoy.map(r=>`<tr><td>${esc(fuentes[r.s]||r.s)}</td><td class="n">${eur(r.mn)}</td><td class="n"><b>${eur(r.md)}</b></td><td class="n">${eur(r.mx)}</td></tr>`).join('');
+  $('det').classList.add('on');document.body.style.overflow='hidden';
+  dibuja();
+}
+function cierra(){abierto=null;$('det').classList.remove('on');document.body.style.overflow=''}
+
+function serie(){
+  if(!abierto)return[];
+  return fechas.slice(0,30).reverse().map(f=>{const rs=filas.filter(r=>r.f===f&&r.p===abierto);return{f,md:avg(rs.map(r=>r.md)),lo:rs.length?Math.min(...rs.map(r=>r.md??Infinity)):null,hi:rs.length?Math.max(...rs.map(r=>r.md??-Infinity)):null}}).filter(x=>x.md!=null);
+}
+const svg=$('graf');
+function dibuja(){
+  const W=svg.clientWidth,H=svg.clientHeight,S=serie();
+  if(!W||!H)return;
+  if(S.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".6" font-size="14">Aún no hay sesiones suficientes</text>`;return}
+  const pl=40,pr=12,pt=12,pb=26,lo=Math.min(...S.map(s=>s.lo)),hi=Math.max(...S.map(s=>s.hi)),pad=(hi-lo)*.1||.1;
+  const y0=lo-pad,y1=hi+pad,x=i=>pl+i*(W-pl-pr)/(S.length-1),y=v=>pt+(1-(v-y0)/(y1-y0))*(H-pt-pb);
+  const band=S.map((s,i)=>`${x(i)},${y(s.hi)}`).join(' ')+' '+S.map((s,i)=>`${x(i)},${y(s.lo)}`).reverse().join(' ');
+  const line=S.map((s,i)=>`${i?'L':'M'}${x(i)},${y(s.md)}`).join('');
+  const ticks=[y0+pad,(y0+y1)/2,y1-pad].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${eur(v)}</text>`).join('');
+  const step=Math.ceil(S.length/(W<520?3:6));
+  const xl=S.map((s,i)=>i%step===0||i===S.length-1?`<text x="${x(i)}" y="${H-6}" text-anchor="${i===0?'start':i===S.length-1?'end':'middle'}" font-size="12" fill="var(--mut)">${esc(fCorta(s.f))}</text>`:'').join('');
+  const last=S[S.length-1];
+  svg.innerHTML=`${ticks}<polygon points="${band}" fill="var(--acc)" opacity=".12"/><path d="${line}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/>${S.map((s,i)=>`<circle cx="${x(i)}" cy="${y(s.md)}" r="${s.f===fecha?5:2.5}" fill="var(--acc)"/>`).join('')}${xl}<title>Última: ${esc(eur(last.md))} €/kg</title>`;
+}
+const ro=new ResizeObserver(dibuja);ro.observe(svg);
+
+$('fecha').onchange=e=>{fecha=e.target.value;pinta()};
+$('reload').onclick=()=>carga();
+$('t-prod').onclick=()=>{vista='prod';store.set('vista',vista);pinta()};
+$('t-coop').onclick=()=>{vista='coop';store.set('vista',vista);pinta()};
+$('q').oninput=e=>{q=e.target.value;pinta()};
+$('coops').onclick=e=>{const b=e.target.closest('button');if(!b)return;coop=b.dataset.c;store.set('coop',coop);pinta()};
+$('lista').onclick=e=>{
+  const s=e.target.closest('.star');
+  if(s){e.stopPropagation();const p=s.dataset.f;favs.has(p)?favs.delete(p):favs.add(p);store.set('favs',[...favs]);pinta();return}
+  const r=e.target.closest('.row');if(r)detalle(r.dataset.p);
+};
+$('det').onclick=e=>{if(e.target.id==='cerrar')cierra()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cierra()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)carga()});
+setInterval(()=>{if(!document.hidden)carga()},5*60*1000);
+
+carga().catch(e=>{$('estado').textContent='No se pudieron cargar los precios. Revisa la conexión y pulsa ↻.'});
+}
+</script>
+</body>
+</html>
