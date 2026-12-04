@@ -1,0 +1,13 @@
+12-04 14:42:39.856   522   552 I ActivityManager: Start proc 6412:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {es.diroka.pizarraalmeria/org.chromium.content.app.SandboxedProcessService0:0}
+12-04 14:42:39.892  6412  6412 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-04 14:42:39.952  6352  6427 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-04 14:42:39.956  6352  6418 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/es.diroka.pizarraalmeria/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-04 14:42:39.957  6352  6418 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-04 14:42:40.096   522   552 I ActivityManager: Start proc 6449:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-04 14:42:40.459  6449  6478 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-04 14:42:41.458  6352  6352 I PizarraWeb: script inicio t=1400 [file:///android_asset/index.html:341]
+12-04 14:42:41.485  6352  6352 I PizarraWeb: Fetch API cannot load file:///android_asset/data/ultimos.json?t=1796395361484. URL scheme "file" is not supported. [file:///android_asset/index.html:419]
+12-04 14:42:41.489  6352  6352 I PizarraWeb: get data/ultimos.json error TypeError: Failed to fetch [file:///android_asset/index.html:419]
+12-04 14:42:44.080  6352  6352 I PizarraWeb: get https://raw.githubusercontent.com/diroka77-pixel/Almeria-precios/main/data/ultimos.json -> 200 [file:///android_asset/index.html:419]
+12-04 14:42:45.791  6352  6352 I PizarraWeb: carga archivo=fulfilled filas=11009 vivo=fulfilled filas=3000 err= /  [file:///android_asset/index.html:489]
+12-04 14:42:45.881  6352  6352 I PizarraWeb: pintado fechas=40 tarjetas=33 t=5836 [file:///android_asset/index.html:499]

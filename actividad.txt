@@ -1,0 +1,29 @@
+  * Task{cc82aec #8 type=standard A=10192:es.diroka.pizarraalmeria U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    topResumedActivity=ActivityRecord{6f7b590 u0 es.diroka.pizarraalmeria/.MainActivity t8}
+    * Hist  #0: ActivityRecord{6f7b590 u0 es.diroka.pizarraalmeria/.MainActivity t8}
+      packageName=es.diroka.pizarraalmeria processName=es.diroka.pizarraalmeria
+      app=ProcessRecord{be9c8a1 6352:es.diroka.pizarraalmeria/u0a192}
+      Intent { flg=0x10000000 cmp=es.diroka.pizarraalmeria/.MainActivity }
+      rootOfTask=true task=Task{cc82aec #8 type=standard A=10192:es.diroka.pizarraalmeria}
+      taskAffinity=10192:es.diroka.pizarraalmeria
+      mActivityComponent=es.diroka.pizarraalmeria/.MainActivity
+      baseDir=/data/app/~~4pBuDzR8C_7H1Fnd4kBZpQ==/es.diroka.pizarraalmeria-4slpDOAN8V05jxWBxR3K2A==/base.apk
+      dataDir=/data/user/0/es.diroka.pizarraalmeria
+      windows=[Window{24ba587 u0 es.diroka.pizarraalmeria/es.diroka.pizarraalmeria.MainActivity}]
+    Resumed: ActivityRecord{6f7b590 u0 es.diroka.pizarraalmeria/.MainActivity t8}
+  ResumedActivity: ActivityRecord{6f7b590 u0 es.diroka.pizarraalmeria/.MainActivity t8}
+  topDisplayFocusedRootTask=Task{cc82aec #8 type=standard A=10192:es.diroka.pizarraalmeria}
+  deepestLastOrientationSource=ActivityRecord{6f7b590 u0 es.diroka.pizarraalmeria/.MainActivity t8}
+  mFocusedApp=ActivityRecord{6f7b590 u0 es.diroka.pizarraalmeria/.MainActivity t8}
+  mObscuringWindow=Window{24ba587 u0 es.diroka.pizarraalmeria/es.diroka.pizarraalmeria.MainActivity}
+      mPreferredTopFocusableRootTask=Task{cc82aec #8 type=standard A=10192:es.diroka.pizarraalmeria}
+      mLastFocusedRootTask=Task{cc82aec #8 type=standard A=10192:es.diroka.pizarraalmeria}
+      * Task{cc82aec #8 type=standard A=10192:es.diroka.pizarraalmeria U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+        * ActivityRecord{6f7b590 u0 es.diroka.pizarraalmeria/.MainActivity t8}
+    mTopFullscreenOpaqueWindowState=Window{24ba587 u0 es.diroka.pizarraalmeria/es.diroka.pizarraalmeria.MainActivity}
+    mNavBarBackgroundWindow=Window{24ba587 u0 es.diroka.pizarraalmeria/es.diroka.pizarraalmeria.MainActivity}
+      Window{24ba587 u0 es.diroka.pizarraalmeria/es.diroka.pizarraalmeria.MainActivity}
+      Window{24ba587 u0 es.diroka.pizarraalmeria/es.diroka.pizarraalmeria.MainActivity}:
+        mControlTarget=Window{24ba587 u0 es.diroka.pizarraalmeria/es.diroka.pizarraalmeria.MainActivity}
+        (fullscreen) Task{cc82aec #8 type=standard A=10192:es.diroka.pizarraalmeria}
+  VisibleActivityProcess:[ ProcessRecord{be9c8a1 6352:es.diroka.pizarraalmeria/u0a192}]
