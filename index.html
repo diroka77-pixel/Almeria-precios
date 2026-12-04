@@ -352,7 +352,7 @@ function separaJS(raw){
   return [w.join(' ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),c,k];
 }
 async function getJSON(rel){
-  for(const u of [rel,RAW+rel]){try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}}
+  for(const u of [rel,RAW+rel]){try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});console.log('get '+u+' -> '+r.status);if(r.ok)return await r.json()}catch(e){console.log('get '+u+' error '+e)}}
   throw new Error('sin '+rel);
 }
 async function cargaArchivo(){
@@ -417,6 +417,7 @@ async function carga(manual){
   if(a.status==='fulfilled'){base=deUltimos(a.value);guardado=a.value.generado?new Date(a.value.generado):null;modo='archivo'}
   else{try{const c=JSON.parse(localStorage.getItem('cache'));if(c){base=deUltimos(c);guardado=c.generado?new Date(c.generado):null;modo='cache'}}catch(e){}}
   const live=v.status==='fulfilled'?v.value:[];
+  console.log('carga archivo='+a.status+' filas='+base.length+' vivo='+v.status+' filas='+(v.value||[]).length+' err='+(a.reason||'')+' / '+(v.reason||''));
   if(live.length)modo='vivo';
   if(base.length||live.length){brutas=[...base,...live];reconstruye()}
   ultima=new Date();

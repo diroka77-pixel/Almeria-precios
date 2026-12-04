@@ -32,7 +32,7 @@ jobs:
             adb logcat -c
             adb install -r /tmp/p/app.apk
             adb shell am start -W -n es.diroka.pizarraalmeria/.MainActivity || true
-            sleep 20
+            sleep 35
             adb exec-out screencap -p > /tmp/p/pantalla.png || true
             adb shell input tap 540 1700 || true
             sleep 4
@@ -47,7 +47,7 @@ jobs:
         if: always()
         run: |
           cd /tmp/p && rm -f app.apk
-          grep -iE "AndroidRuntime|FATAL|pizarra|chromium" logcat.txt | tail -300 > resumen_log.txt || true
+          grep -iE "AndroidRuntime|FATAL|PizarraWeb|chromium" logcat.txt | tail -300 > resumen_log.txt || true
           git init -q -b prueba && git add . 
           git -c user.name=probador -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm prueba
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" prueba
