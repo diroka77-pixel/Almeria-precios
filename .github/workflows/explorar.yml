@@ -1,0 +1,26 @@
+name: Explorar fuentes
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/explorar.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  explorar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar muestras
+        run: |
+          mkdir -p /tmp/m && cd /tmp/m
+          UA="pizarra-personal/2.0"
+          for i in $(seq 1 16); do curl -sL -A "$UA" "https://agrodigital.es/wp-json/agroapi/boards/$i" -o board_$i.json; sleep 1; done
+          curl -sL -A "$UA" "https://agrodigital.es/wp-json/agroapi" -o raiz.json || true
+          curl -sL -A "$UA" "https://agrodigital.es/robots.txt" -o robots.txt || true
+          curl -sL -A "$UA" "https://agrodigital.es/aviso-legal/" -o aviso.html || true
+          ls -la
+      - name: Guardar
+        run: |
+          cd /tmp/m && git init -q -b debug && git add .
+          git -c user.name=explorador -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm muestras
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" debug
