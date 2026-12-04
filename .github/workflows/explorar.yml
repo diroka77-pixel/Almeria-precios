@@ -14,11 +14,11 @@ jobs:
         run: |
           mkdir -p /tmp/m && cd /tmp/m
           UA="pizarra-personal/2.0"
-          B="https://pizarraalmeria.es"
-          for u in "/api/precios/378552" "/api/cotizaciones/378552" "/api/cortes?limite=5" "/api/precios?limite=3&incluir=cortes" "/api/precios?limite=3&cortes=1" "/api/escalera/378552" "/api" "/api/" "/api/fuentes" "/api/productos" "/api/docs" "/api/openapi.json" "/openapi.json" "/llms.txt" "/robots.txt"; do
-            f=$(echo "$u" | tr '/?=&.' '_____'); curl -sL -A "$UA" -w "\n%{http_code}" "$B$u" -o "pa$f.txt"; echo "$u $(tail -c 300 pa$f.txt | head -c 120)"; sleep 1; done
-          curl -sL -A "$UA" "https://agrodigital.es/wp-json/agroapi/products/10" -o ad_product_10.json; sleep 1
-          curl -sL -A "$UA" "https://agrodigital.es/wp-json/agroapi/boards" -o ad_boards.json
+          A="https://agrodigital.es/wp-json/agroapi/products/10"
+          n=0
+          for q in "?days=30" "?dias=30" "?date=2026-11-04" "?date=04/11/2026" "?fecha=2026-11-04" "?from=2026-11-01&to=2026-11-10" "?page=2" "?offset=7" "?limit=30" "?per_page=30" "?week=2"; do
+            n=$((n+1)); curl -sL -A "$UA" "$A$q" -o "p$n.json"; echo "$n $q" >> consultas.txt; sleep 1; done
+          curl -sL -A "$UA" "https://agrodigital.es/wp-json/agroapi/products/5" -o lamuyo.json
           ls -la
       - name: Guardar
         run: |
