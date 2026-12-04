@@ -1,0 +1,41 @@
+name: Precios de Murcia
+
+on:
+  schedule:
+    # Una vez al día (la Región de Murcia publica el resumen semanal los lunes o martes)
+    - cron: "37 11 * * *"
+  push:
+    branches: [main]
+    paths:
+      - murcia.py
+      - .github/workflows/murcia.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-precios
+  cancel-in-progress: false
+
+jobs:
+  murcia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramienta para leer PDF
+        run: sudo apt-get install -y -qq poppler-utils > /dev/null
+      - name: Descargar precios semanales de Murcia
+        run: python3 murcia.py
+      - name: Guardar si hay cambios
+        run: |
+          git config user.name "actualizador-precios"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/murcia.json
+          if git diff --cached --quiet; then
+            echo "Nada nuevo"
+          else
+            git commit -m "Precios de Murcia $(date -u '+%Y-%m-%d')"
+            git pull --rebase -q origin main
+            git push
+          fi

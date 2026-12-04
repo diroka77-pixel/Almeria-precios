@@ -21,6 +21,7 @@
 :root[data-theme=dark]{--ld0:#0b1d19;--ld1:#142c27;--ld2:#1a3731;--ld3:#eef3ea;--ld4:#9cb3a8;--ld5:#22423b;--ld6:#7db4ff;--ld7:#6fdc92;--ld8:#173d27;--ld9:#ff8e78;--ld10:#47211b;--ld11:0 1px 2px #0006;--ld12:#3d3215;--ld13:#ffd36b;--ld14:#ffd36b}
 
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,select,input{font:inherit;color:inherit}
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -75,6 +76,9 @@ h1 small{display:block;font:500 13px/1.3 Barlow,sans-serif;opacity:.75;margin-to
 .dot.off{background:#ff8e78}
 @keyframes late{0%{box-shadow:0 0 0 0 #5be38a99}70%{box-shadow:0 0 0 8px #5be38a00}100%{box-shadow:0 0 0 0 #5be38a00}}
 #estado{flex:1}
+.reg{display:flex;gap:4px;background:#00000030;padding:4px;border-radius:14px;margin-bottom:10px}
+.reg button{flex:1;min-height:40px;border:0;border-radius:10px;background:none;color:var(--chalk);font-weight:700;cursor:pointer;font-size:15px}
+.reg button[aria-selected=true]{background:var(--acc);color:#fff}
 .filtro{margin-top:10px;width:100%;text-align:left;background:#ffffff12;border:1px dashed #ffffff40;border-radius:12px;color:var(--chalk);padding:9px 12px;font-size:13px;cursor:pointer;min-height:44px}
 .filtro b{font-weight:700}
 .tabs{display:flex;gap:4px;margin-top:14px;background:#00000026;padding:5px;border-radius:16px}
@@ -86,13 +90,17 @@ h1 small{display:block;font:500 13px/1.3 Barlow,sans-serif;opacity:.75;margin-to
   <div class="wrap">
     <div class="top">
       <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#ffffff18"/><circle cx="20" cy="23" r="10" fill="#e2412b"/><circle cx="16" cy="19" r="2.6" fill="#f08a76"/><path d="M20 13c-3-3-6-2-7-1 2 0 4 1 5 2-2 0-4 1-4 2 2 0 4-1 6-2 2 1 4 2 6 2 0-1-2-2-4-2 1-1 3-2 5-2-1-1-4-2-7 1z" fill="#5fbf6e"/></svg>
-      <h1>Pizarra Almería<small>Subastas de hortalizas</small></h1>
+      <h1><span id="titulo">Pizarra Almería</span><small id="subt">Subastas de hortalizas</small></h1>
       <button class="rbtn" id="ajustes" aria-label="Ajustes"><svg class="i"><use href="#i-gear"/></svg></button>
       <button class="rbtn" id="reload" aria-label="Actualizar precios"><svg class="i"><use href="#i-ref"/></svg></button>
     </div>
+    <div class="reg" role="tablist" aria-label="Zona">
+      <button role="tab" id="r-alm" aria-selected="true">Almería</button>
+      <button role="tab" id="r-mur" aria-selected="false">Murcia</button>
+    </div>
     <div class="ses">
       <div class="ic"><svg class="i"><use href="#i-cal"/></svg></div>
-      <div class="t"><span>Precios de la subasta del</span><b id="sesion">—</b></div>
+      <div class="t"><span id="sesl">Precios de la subasta del</span><b id="sesion">—</b></div>
       <select id="fecha" aria-label="Cambiar día"></select>
     </div>
     <div class="st"><span class="dot" id="dot"></span><span id="estado">Cargando precios…</span></div>
@@ -197,8 +205,8 @@ details.faq p b{color:var(--ink)}
 </main>
 
 <style>
-#det{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;display:none;overscroll-behavior:contain}
-#det.on{display:block;animation:entra .25s ease}
+#det,#detM{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;display:none;overscroll-behavior:contain}
+#det.on,#detM.on{display:block;animation:entra .25s ease}
 @keyframes entra{from{opacity:0;transform:translateY(16px)}}
 .dh{background:linear-gradient(160deg,var(--board2),var(--board) 65%);color:var(--chalk);padding:12px 0 18px;border-radius:0 0 26px 26px}
 .bk{min-height:44px;background:#ffffff14;border:1px solid #ffffff2e;border-radius:14px;color:var(--chalk);padding:0 14px 0 8px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:600}
@@ -315,6 +323,17 @@ details.faq p b{color:var(--ink)}
   <label class="opc"><input type="radio" name="met" value="pub"><span>Media publicada<small>La que da cada pizarra (normalmente, la de los 3 primeros cortes)</small></span></label>
   <div class="fila-btn" style="margin-top:14px"><button class="btn" id="ajOk" style="flex:1">Listo</button></div>
 </div></section>
+<section id="detM" role="dialog" aria-modal="true">
+  <div class="dh"><div class="wrap" id="dhM"></div></div>
+  <div class="wrap">
+    <div class="box"><h3>Evolución semanal</h3>
+      <div class="seg" id="rangoM"><button data-r="8">8 sem</button><button data-r="26">6 meses</button><button data-r="999">Todo</button></div>
+      <div class="ley"><span><i style="background:var(--acc)"></i>Precio medio (entre mínimo y máximo)</span><span><i style="background:var(--acc);opacity:.25;height:8px"></i>Mínimo – máximo</span></div>
+      <div class="fig"><svg id="grafM" role="img" aria-label="Gráfica semanal"></svg><div class="tip" id="tipM"></div></div></div>
+    <div class="box"><h3><svg class="i"><use href="#i-trend"/></svg>Tendencia</h3><div id="tendM"></div></div>
+    <p class="note">Precios orientativos de la Región de Murcia (Consejería de Agua, Agricultura, Ganadería y Pesca, resumen semanal de precios en <a href="https://esam.carm.es">esam.carm.es</a>). Son un resumen semanal de toda la región, no la pizarra de una alhóndiga.</p>
+  </div>
+</section>
 <div id="toast" role="status"></div>
 
 <script>
@@ -518,6 +537,7 @@ const orden=(a,b)=>(favs.has(b)-favs.has(a))||famIx(a)-famIx(b)||nombre(a).local
 
 // ---------- pantalla principal ----------
 function pinta(){
+  if(region==='mur')return pintaMurcia();
   for(const[t,v]of[['t-prod','prod'],['t-coop','coop'],['t-rank','rank']])$(t).setAttribute('aria-selected',vista===v);
   const hoy=fecha?porFecha.get(fecha)||[]:[];
   $('sesion').textContent=fecha?cap(fLarga(fecha)):'sin datos';
@@ -612,7 +632,7 @@ function detalle(p,refresco){
   preparaRango().then(()=>{dibuja();tendencias()});
 }
 function cierra(){abierto=null;$('det').classList.remove('on');document.body.style.overflow='';$('tip').style.display='none'}
-window.atras=()=>{if($('aj').classList.contains('on')){$('aj').classList.remove('on');return true}if(abierto){cierra();return true}return false};
+window.atras=()=>{if($('aj').classList.contains('on')){$('aj').classList.remove('on');return true}if(mAbierto){cierraM();return true}if(abierto){cierra();return true}return false};
 let pendiente=null;
 window.abrir=p=>{if(fecha&&(porFecha.get(fecha)||[]).some(x=>x.p===p))detalle(p);else pendiente=p};
 
@@ -704,10 +724,103 @@ svg.addEventListener('pointerleave',()=>{$('tip').style.display='none';const c=s
 const ro=new ResizeObserver(dibuja);ro.observe(svg);
 
 // ---------- favoritos y avisos (con la app Android) ----------
-function guardaFavs(){store.set('favs',[...favs]);try{AND&&AND.guardarFavoritos(JSON.stringify([...favs].map(p=>({p,n:nombre(p)}))))}catch(e){}}
+function guardaFavs(){store.set('favs',[...favs]);try{AND&&AND.guardarFavoritos(JSON.stringify([...favs].filter(p=>!p.startsWith('m:')).map(p=>({p,n:nombre(p)}))))}catch(e){}}
 function guardaAvisos(){store.set('avisos',avisos);try{AND&&AND.guardarAvisos(JSON.stringify(avisos))}catch(e){}}
 function favToggle(p){favs.has(p)?favs.delete(p):favs.add(p);guardaFavs();toast(favs.has(p)?nombre(p)+' en Mis productos':nombre(p)+' quitado de Mis productos');pinta()}
 try{if(AND&&AND.leerAvisos){const a=JSON.parse(AND.leerAvisos()||'[]');if(Array.isArray(a)&&a.length)avisos=a}}catch(e){}
+
+// ---------- Murcia ----------
+let region=store.get('region','alm'),M=null,mSem=null,mFam=store.get('mfam','hortalizas'),mAbierto=null,mRango=store.get('mrango','26');
+const mId=r=>sinAc([r[1],r[2],r[3],r[4],r[5]].join('|')).replace(/[^a-z0-9|]+/g,'-');
+const mNom=r=>cap([r[1],r[2]].filter(Boolean).join(' ').toLowerCase())+(r[3]&&!/^todas$/i.test(r[3])?' · '+r[3]:'');
+const mUni=u=>({'euros/kg':'€/kg','euros/unidad':'€/ud','euros/manojo':'€/manojo'}[u]||u.replace('euros','€'));
+const mPos=p=>/finca/.test(p)?'en finca':/merc origen/.test(p)?'mercado de origen':p;
+const semTxt=k=>{const w=M.semanas[k];const d=dia(w.lunes),f=new Date(d.getTime()+6*864e5);return `Semana ${+k.split('W')[1]} · ${d.getDate()} ${d.toLocaleDateString('es-ES',{month:'short'})} – ${f.getDate()} ${f.toLocaleDateString('es-ES',{month:'short'})}`};
+function famM(r){const p=sinAc(r[1]);if(/tomate/.test(p))return 'tomate';if(/pimiento/.test(p))return 'pimiento';if(/pepino/.test(p))return 'pepino';if(/berenjena/.test(p))return 'berenjena';if(/calabacin/.test(p))return 'calabacin';if(/judia|guisante|haba/.test(p))return 'judia';if(/melon|sandia/.test(p))return 'melon';return 'otros'}
+function iconoM(r){const p=sinAc([r[1],r[2]].join('-')).replace(/\s+/g,'-');const f=famM(r);return f==='otros'?`<span class="ico" style="background:#4f9a3a1f"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 30c0-12 8-20 20-20 0 12-8 20-20 20z" fill="${/lechuga|escarola|espinaca|col|apio|acelga|cilantro|perejil|brocul|bróculi|coliflor|alcachofa|hinojo/.test(p)?'#4f9a3a':'#c9a83a'}"/><path d="M10 30L24 16" stroke="#fff" stroke-width="2" opacity=".4"/></svg></span>`:icono(f+'-'+p)}
+async function cargaMurcia(manual){
+  $('reload').classList.add('gira');
+  try{M=await getJSON('data/murcia.json');try{localStorage.setItem('cacheM',JSON.stringify(M))}catch(e){}}
+  catch(e){try{M=JSON.parse(localStorage.getItem('cacheM'))}catch(e2){}}
+  $('reload').classList.remove('gira');
+  if(M){const ks=Object.keys(M.semanas).sort();if(!mSem||!M.semanas[mSem])mSem=ks[ks.length-1]}
+  if(region==='mur')pinta();
+  if(manual&&region==='mur')toast(M?'Precios de Murcia al día':'No se han podido cargar los precios de Murcia');
+}
+function mSerie(id){const out=[];for(const k of Object.keys(M.semanas).sort()){const r=M.semanas[k].filas.find(x=>mId(x)===id);if(r)out.push({k,f:M.semanas[k].lunes,mn:r[6],mx:r[7],v:(r[6]+r[7])/2})}return out}
+function pintaMurcia(){
+  for(const id of ['misbox','dest','fams','chead'])$(id).innerHTML='';
+  $('coops').hidden=true;$('filtro').hidden=true;document.querySelector('.tabs').style.display='none';$('srch').hidden=false;
+  $('sesl').textContent='Precios oficiales de la';$('dot').className='dot';
+  const L=$('lista');
+  if(!M){$('sesion').textContent='sin datos';$('estado').textContent='Cargando precios de Murcia…';L.innerHTML='<li class="empty">Todavía no hay precios de Murcia. Pulsa actualizar en unos minutos.</li>';return}
+  const ks=Object.keys(M.semanas).sort();
+  $('fecha').innerHTML=ks.slice().reverse().map(k=>`<option value="${esc(k)}">Sem. ${+k.split('W')[1]}</option>`).join('');$('fecha').value=mSem;
+  $('sesion').textContent=semTxt(mSem);
+  $('estado').textContent='Resumen semanal de la Región de Murcia · se publica una vez por semana';
+  const filas=M.semanas[mSem].filas,ix=ks.indexOf(mSem),prev=ix>0?M.semanas[ks[ix-1]].filas:[];
+  const fams=['hortalizas','frutas','fav'];
+  $('fams').innerHTML=fams.map(f=>`<button data-mfam="${f}" aria-pressed="${f===mFam}">${f==='fav'?'<svg class="i"><use href="#i-star"/></svg>Favoritos':f==='hortalizas'?'Hortalizas':'Frutas'}</button>`).join('');
+  let items=filas.map(r=>{const id=mId(r),p=prev.find(x=>mId(x)===id),v=(r[6]+r[7])/2;return{r,id,v,d:p?cambio(v,(p[6]+p[7])/2):null}});
+  if(mFam==='fav')items=items.filter(i=>favs.has('m:'+i.id));else items=items.filter(i=>i.r[0]===mFam);
+  const qq=sinAc(q);if(qq)items=items.filter(i=>sinAc(mNom(i.r)).includes(qq));
+  items.sort((a,b)=>(favs.has('m:'+b.id)-favs.has('m:'+a.id))||mNom(a.r).localeCompare(mNom(b.r),'es'));
+  L.innerHTML=items.length?items.map((i,k)=>{const s=mSerie(i.id).slice(-12),m=new Map(s.map(o=>[o.f,o.v]));
+    return `<li class="row" data-m="${esc(i.id)}" style="animation-delay:${Math.min(k,12)*25}ms"><div class="r1">${iconoM(i.r)}<div><div class="nm">${esc(mNom(i.r))}</div><div class="meta">${cal}<span>Sem. ${+mSem.split('W')[1]} · ${esc(mPos(i.r[4]))}</span></div></div>
+    <div class="px"><div class="big n">${eur(i.v)}<small> ${esc(mUni(i.r[5]))}</small></div></div></div>
+    <div class="r2">${pill(i.d)}<span class="rng n">${eur(i.r[6])} – ${eur(i.r[7])}</span>${sparkM(s)}<button class="star" data-mf="${esc(i.id)}" aria-pressed="${favs.has('m:'+i.id)}" aria-label="Favorito"><svg class="i"><use href="#i-star"/></svg></button></div></li>`}).join('')
+    :`<li class="empty">${mFam==='fav'?'Marca productos de Murcia con la estrella para verlos aquí.':'No hay productos que coincidan.'}</li>`;
+  if(mAbierto)detalleM(mAbierto,true);
+}
+function sparkM(s){if(s.length<2)return '';const pts=s.map(o=>o.v),lo=Math.min(...pts),hi=Math.max(...pts),W=96,H=30,x=i=>2+i*(W-6)/(pts.length-1),y=v=>H-4-(hi===lo?.5:(v-lo)/(hi-lo))*(H-8),c=pts[pts.length-1]>=pts[0]?'var(--up)':'var(--down)';
+  return `<svg class="spk" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
+function detalleM(id,refresco){
+  mAbierto=id;const r=M.semanas[mSem].filas.find(x=>mId(x)===id);if(!r){cierraM();return}
+  const s=mSerie(id).filter(o=>o.k<=mSem),L=s[s.length-1],P=s[s.length-2],d=P?cambio(L.v,P.v):null;
+  $('dhM').innerHTML=`<div class="dtop"><button class="bk" id="cerrarM"><svg class="i"><use href="#i-back"/></svg>Volver</button><button class="star" id="dfavM" aria-pressed="${favs.has('m:'+id)}" aria-label="Favorito"><svg class="i"><use href="#i-star"/></svg></button></div>
+   <div class="dtit">${iconoM(r)}<div><h2>${esc(mNom(r))}</h2><span>${cal}${esc(semTxt(mSem))}</span></div></div>
+   <div class="kpi"><div>Medio<b class="n">${eur(L.v)}</b></div><div>Mínimo<b class="n">${eur(r[6])}</b></div><div>Máximo<b class="n">${eur(r[7])}</b></div><div>Vs. semana ant.<b class="n">${d==null?'–':(d>0?'+':d<0?'−':'')+pct(d)}</b></div></div>
+   <p style="margin:10px 0 0;font-size:13px;opacity:.8">${esc(mUni(r[5]))} · ${esc(mPos(r[4]))} · Región de Murcia</p>`;
+  for(const b of $('rangoM').children)b.setAttribute('aria-pressed',b.dataset.r===mRango);
+  const ult=s.slice(-5),pend=(()=>{const t=s.slice(-4);if(t.length<3)return null;const n=t.length,xs=t.map((o,i)=>i),mx=avg(xs),my=avg(t.map(o=>o.v));let a=0,b=0;t.forEach((o,i)=>{a+=(i-mx)*(o.v-my);b+=(i-mx)**2});return my?(a/b)/my*100:null})();
+  const smax=Math.max(...ult.map(o=>o.v))||1,cls=x=>x==null||Math.abs(x)<1?'':x>0?'u':'d',fmt=x=>x==null?'–':(x>0?'+':x<0?'−':'')+pct(x);
+  const d4=s.length>4?cambio(L.v,s[s.length-5].v):null;
+  $('tendM').innerHTML=`<div class="tend"><div class="${cls(d)}">Semana<b>${fmt(d)}</b></div><div class="${cls(d4)}">4 semanas<b>${fmt(d4)}</b></div><div class="${cls(pend)}">Mes<b>${pend==null?'–':Math.abs(pend)<1?'Estable':pend>0?'Al alza':'A la baja'}</b></div></div>
+   <div class="sem">${ult.map((o,i)=>`<div><b>${eur(o.v)}</b><i style="height:${Math.max(6,o.v/smax*42)}px"></i>Sem. ${+o.k.split('W')[1]}</div>`).join('')}</div>`;
+  if(!$('detM').classList.contains('on')){$('detM').classList.add('on');$('detM').scrollTop=0;document.body.style.overflow='hidden'}
+  dibujaM();
+}
+function cierraM(){mAbierto=null;$('detM').classList.remove('on');document.body.style.overflow='';$('tipM').style.display='none'}
+const svgM=$('grafM');let ptsM=null;
+function dibujaM(){
+  if(!mAbierto)return;const W=svgM.clientWidth,H=svgM.clientHeight;if(!W||!H)return;
+  const S=mSerie(mAbierto).filter(o=>o.k<=mSem).slice(-(+mRango));
+  if(S.length<2){svgM.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--mut)" font-size="14">Aún no hay semanas suficientes</text>`;ptsM=null;return}
+  const lo=Math.min(...S.map(o=>o.mn)),hi=Math.max(...S.map(o=>o.mx)),pad=(hi-lo)*.1||.1,y0=Math.max(0,lo-pad),y1=hi+pad,pl=42,pr=14,pt=14,pb=26;
+  const x=i=>pl+i*(W-pl-pr)/(S.length-1),y=v=>pt+(1-(v-y0)/(y1-y0))*(H-pt-pb);
+  const band=S.map((o,i)=>`${x(i)},${y(o.mx)}`).join(' ')+' '+S.map((o,i)=>`${x(i)},${y(o.mn)}`).reverse().join(' ');
+  const ticks=[y0+(y1-y0)*.15,(y0+y1)/2,y1-(y1-y0)*.15].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${eur(v)}</text>`).join('');
+  const step=Math.ceil(S.length/(W<520?3:6));
+  const xl=S.map((o,i)=>(i%step===0&&S.length-1-i>=step*.6)||i===S.length-1?`<text x="${x(i)}" y="${H-6}" text-anchor="${i===0?'start':i===S.length-1?'end':'middle'}" font-size="12" fill="var(--mut)">${esc(fCorta(o.f))}</text>`:'').join('');
+  svgM.innerHTML=`${ticks}<polygon points="${band}" fill="var(--acc)" opacity=".16"/><path d="${S.map((o,i)=>(i?'L':'M')+x(i)+','+y(o.v)).join('')}" fill="none" stroke="var(--acc)" stroke-width="2.6" stroke-linejoin="round"/>${S.length<=30?S.map((o,i)=>`<circle cx="${x(i)}" cy="${y(o.v)}" r="2.6" fill="var(--acc)"/>`).join(''):''}${xl}<line id="curM" y1="${pt}" y2="${H-pb}" stroke="var(--mut)" stroke-dasharray="2 3" style="display:none"/>`;
+  ptsM={S,x,W};
+}
+function cursorM(ev){if(!ptsM)return;const r=svgM.getBoundingClientRect(),px=ev.clientX-r.left,{S,x,W}=ptsM;let bi=0;S.forEach((o,i)=>{if(Math.abs(x(i)-px)<Math.abs(x(bi)-px))bi=i});const o=S[bi],cx=x(bi),c=svgM.querySelector('#curM');if(c){c.setAttribute('x1',cx);c.setAttribute('x2',cx);c.style.display=''}
+  const t=$('tipM');t.innerHTML=`<b>Semana ${+o.k.split('W')[1]}</b><br>Medio: ${eur(o.v)}<br>${eur(o.mn)} – ${eur(o.mx)}`;t.style.display='block';t.style.left=Math.min(Math.max(0,cx-t.offsetWidth/2),W-t.offsetWidth)+'px'}
+svgM.addEventListener('pointerdown',cursorM);svgM.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)cursorM(e)});
+const roM=new ResizeObserver(dibujaM);roM.observe(svgM);
+$('detM').onclick=e=>{if(e.target.closest('#cerrarM'))return cierraM();if(e.target.closest('#dfavM')){const k='m:'+mAbierto;favs.has(k)?favs.delete(k):favs.add(k);store.set('favs',[...favs]);detalleM(mAbierto,true);pinta()}};
+$('rangoM').onclick=e=>{const b=e.target.closest('button');if(!b)return;mRango=b.dataset.r;store.set('mrango',mRango);for(const x of $('rangoM').children)x.setAttribute('aria-pressed',x===b);dibujaM()};
+function ponRegion(r){
+  region=r;store.set('region',r);
+  $('r-alm').setAttribute('aria-selected',r==='alm');$('r-mur').setAttribute('aria-selected',r==='mur');
+  $('titulo').textContent=r==='alm'?'Pizarra Almería':'Precios Murcia';$('subt').textContent=r==='alm'?'Subastas de hortalizas':'Resumen semanal oficial';
+  document.querySelector('.tabs').style.display=r==='alm'?'':'none';$('filtro').hidden=r!=='alm';$('sesl').textContent='Precios de la subasta del';
+  if(r==='alm'){$('fecha').innerHTML=fechas.map(f=>`<option value="${esc(f)}">${esc(fCorta(f))}</option>`).join('');if(fecha)$('fecha').value=fecha}
+  if(r==='mur'&&!M)cargaMurcia();
+  pinta();
+}
+$('r-alm').onclick=()=>ponRegion('alm');$('r-mur').onclick=()=>ponRegion('mur');
 
 // ---------- ajustes ----------
 function abreAjustes(){
@@ -729,15 +842,16 @@ $('ajAgro').onclick=()=>{for(const i of $('ajLista').querySelectorAll('input'))i
 $('ajTodas').onclick=()=>{for(const i of $('ajLista').querySelectorAll('input'))i.checked=true};
 
 // ---------- eventos ----------
-$('fecha').onchange=e=>{fecha=e.target.value;auto=fecha===fechas[0];pinta()};
-$('reload').onclick=()=>carga(true);
+$('fecha').onchange=e=>{if(region==='mur'){mSem=e.target.value;return pinta()}fecha=e.target.value;auto=fecha===fechas[0];pinta()};
+$('reload').onclick=()=>region==='mur'?cargaMurcia(true):carga(true);
 for(const[t,v]of[['t-prod','prod'],['t-coop','coop'],['t-rank','rank']])$(t).onclick=()=>{vista=v;store.set('vista',v);pinta()};
 $('q').oninput=e=>{q=e.target.value;pinta()};
-$('fams').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rk){rankDias=+b.dataset.rk;store.set('rankDias',rankDias)}else{fam=b.dataset.fam;store.set('fam',fam)}pinta()};
+$('fams').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mfam){mFam=b.dataset.mfam;store.set('mfam',mFam);return pinta()}if(b.dataset.rk){rankDias=+b.dataset.rk;store.set('rankDias',rankDias)}else{fam=b.dataset.fam;store.set('fam',fam)}pinta()};
 $('coops').onclick=e=>{const b=e.target.closest('button');if(!b)return;coop=b.dataset.c;store.set('coop',coop);pinta()};
 for(const id of ['dest','misbox'])$(id).onclick=e=>{const b=e.target.closest('[data-p]');if(b)detalle(b.dataset.p)};
 $('lista').onclick=e=>{
-  const s=e.target.closest('.star');if(s){e.stopPropagation();favToggle(s.dataset.f);return}
+  const s=e.target.closest('.star');if(s){e.stopPropagation();if(s.dataset.mf){const k='m:'+s.dataset.mf;favs.has(k)?favs.delete(k):favs.add(k);store.set('favs',[...favs]);pinta();return}favToggle(s.dataset.f);return}
+  const mr=e.target.closest('[data-m]');if(mr)return detalleM(mr.dataset.m);
   const r=e.target.closest('[data-p]');if(r)detalle(r.dataset.p);
 };
 $('det').onclick=e=>{
@@ -756,10 +870,11 @@ $('avok').onclick=()=>{
   toast(AND?'Aviso guardado para '+nombre(abierto):'Aviso guardado (funciona en la app del móvil)');
 };
 $('avno').onclick=()=>{avisos=avisos.filter(a=>a.p!==abierto);guardaAvisos();$('avs').value='';$('avb').value='';toast('Aviso quitado')};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')cierra()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){cierra();cierraM()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)carga()});
 setInterval(()=>{if(!document.hidden)carga()},5*60*1000);
 
+if(region==='mur')setTimeout(()=>ponRegion('mur'),0);
 guardaFavs();
 try{AND&&AND.guardarCoops&&coopsSel&&AND.guardarCoops(JSON.stringify(coopsSel))}catch(e){}
 carga().catch(()=>{cargando=false;$('reload').classList.remove('gira');$('estado').textContent='No se pudieron cargar los precios. Pulsa actualizar.'});

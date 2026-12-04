@@ -14,6 +14,11 @@ App para ver cada día los precios de las subastas de las alhóndigas de Almerí
   esta app es de uso personal.
 - **Web de Agroejido**: los cortes de la subasta de sus centros.
 
+- **Murcia (pestaña Murcia)**: resumen semanal oficial de precios de la Región de Murcia
+  (Consejería de Agua, Agricultura, Ganadería y Pesca, esam.carm.es). Precio mínimo y máximo
+  de cada producto para toda la región, una vez por semana; `murcia.py` lo lee de sus PDF
+  (`.github/workflows/murcia.yml`, una vez al día) y lo guarda en `data/murcia.json`.
+
 **Precio que muestra la app:** la media de los cortes 3º, 4º y 5º de cada pizarra. Si una
 pizarra no publica cortes, se usa su media publicada y se marca con *. En Ajustes se eligen
 las cooperativas (por defecto, los cuatro centros de Agroponiente).

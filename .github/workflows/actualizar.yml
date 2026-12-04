@@ -37,5 +37,6 @@ jobs:
             echo "Nada nuevo"
           else
             git commit -m "Precios $(date -u '+%Y-%m-%d %H:%M') UTC"
+            git pull --rebase -q origin main
             git push
           fi
