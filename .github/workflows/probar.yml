@@ -40,8 +40,8 @@ jobs:
             adb shell input swipe 540 1800 540 600 300 || true
             sleep 3
             adb exec-out screencap -p > /tmp/p/bajada.png || true
-            adb shell input tap 540 1200 || true
-            sleep 6
+            adb shell input tap 540 1300 || true
+            sleep 8
             adb exec-out screencap -p > /tmp/p/detalle.png || true
             adb shell pidof es.diroka.pizarraalmeria > /tmp/p/vivo.txt || echo "CERRADA" > /tmp/p/vivo.txt
             adb logcat -d > /tmp/p/logcat.txt || true
